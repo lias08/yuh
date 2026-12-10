@@ -1,0 +1,1160 @@
+{
+ "title": "In this town, every thank you makes you float",
+ "narrator": "me",
+ "music": "happy",
+ "keys": [
+  "thank",
+  "float",
+  "ceiling",
+  "six",
+  "roof",
+  "mailbox",
+  "nobody",
+  "wind",
+  "clouds",
+  "ground",
+  "rope",
+  "three",
+  "hundred",
+  "moon"
+ ],
+ "cast": {
+  "me": {
+   "kind": "kid",
+   "skin": "light",
+   "shirt": "#2f7de1",
+   "top": "hoodie",
+   "pants": "#3a5a9a",
+   "hair": "spiky",
+   "hairColor": "#5a3418",
+   "persona": "goofy",
+   "freckles": true,
+   "acc": [
+    "backpack"
+   ],
+   "accColor": "#f0a32a",
+   "print": "stars",
+   "printColor": "#5a9cf0",
+   "jeans": true,
+   "hood": true
+  },
+  "mom": {
+   "kind": "adult",
+   "skin": "tan",
+   "shirt": "#7fd1c8",
+   "top": "uniform",
+   "pants": "#7fd1c8",
+   "hair": "bun",
+   "hairColor": "#2b1a12",
+   "hairColor2": "#e14b4b",
+   "persona": "sweet",
+   "acc": [
+    "badge",
+    "necklace"
+   ],
+   "accColor": "#ffffff"
+  },
+  "fire": {
+   "kind": "tall",
+   "skin": "brown",
+   "shirt": "#c8392f",
+   "top": "jacket",
+   "inner": "#ffd34d",
+   "pants": "#2b2f3c",
+   "hair": "bald",
+   "hairColor": "#1b1b1b",
+   "hat": "police",
+   "hatColor": "#c8392f",
+   "persona": "cool",
+   "acc": [
+    "belt"
+   ]
+  },
+  "grandma": {
+   "kind": "adult",
+   "skin": "fair",
+   "shirt": "#b07cc6",
+   "top": "dress",
+   "hair": "grandma",
+   "hairColor": "#e4e4e4",
+   "glasses": true,
+   "persona": "sweet",
+   "print": "flowers",
+   "printColor": "#f3d1f7",
+   "acc": [
+    "necklace"
+   ],
+   "accColor": "#7fd1c8",
+   "cardigan": "#d9a6e8"
+  }
+ },
+ "places": {
+  "street": {
+   "kind": "suburb",
+   "extras": 14
+  },
+  "hospital": {
+   "kind": "hospital"
+  },
+  "station": {
+   "kind": "street",
+   "shops": [
+    "FIRE STATION",
+    "BAKERY",
+    "POST",
+    "CAFE"
+   ],
+   "extras": 4
+  },
+  "school": {
+   "kind": "school",
+   "extras": 6
+  },
+  "sky": {
+   "kind": "sky",
+   "extras": 0
+  },
+  "moon": {
+   "kind": "space",
+   "extras": 0
+  }
+ },
+ "lines": [
+  {
+   "say": "In this town, every time someone says thank you, you float an inch off the ground.",
+   "shots": [
+    {
+     "place": "street",
+     "cam": "aerial",
+     "who": [
+      "fire"
+     ],
+     "set": {
+      "fire": {
+       "float": 1.4
+      }
+     },
+     "instant": true
+    },
+    {
+     "on": "every",
+     "cam": "medium",
+     "who": [
+      "fire"
+     ],
+     "face": "happy",
+     "do": "float",
+     "frame": 1.35
+    },
+    {
+     "on": "thank",
+     "cam": "two",
+     "who": [
+      "grandma",
+      "fire"
+     ],
+     "face": {
+      "grandma": "happy",
+      "fire": "grin"
+     },
+     "do": "talk",
+     "acts": {
+      "fire": "nod"
+     }
+    },
+    {
+     "on": "float",
+     "cam": "wide",
+     "who": [
+      "fire",
+      "grandma",
+      "me"
+     ],
+     "face": {
+      "fire": "happy",
+      "grandma": "happy",
+      "me": "bored"
+     }
+    }
+   ]
+  },
+  {
+   "say": "One thank you, you hover. A hundred, you live on the ceiling.",
+   "shots": [
+    {
+     "cam": "wide",
+     "who": [
+      "fire"
+     ],
+     "face": "happy",
+     "do": "float",
+     "frame": 0.85,
+     "set": {
+      "fire": {
+       "float": 2.4
+      }
+     },
+     "over": 0.4
+    },
+    {
+     "on": "hundred",
+     "place": "hospital",
+     "cam": "medium",
+     "who": [
+      "mom"
+     ],
+     "face": "grin",
+     "set": {
+      "mom": {
+       "float": [
+        3.0,
+        4.5
+       ]
+      }
+     },
+     "frame": 1.35,
+     "at": [
+      2.5,
+      0.5
+     ],
+     "over": 0.6
+    }
+   ]
+  },
+  {
+   "say": "My mom is a nurse. She hasn't touched the floor in six years.",
+   "shots": [
+    {
+     "cam": "close",
+     "who": [
+      "mom"
+     ],
+     "face": "happy",
+     "do": "wave",
+     "at": [
+      2.5,
+      0.5
+     ]
+    },
+    {
+     "on": "floor",
+     "cam": "wide",
+     "who": [
+      "mom"
+     ],
+     "face": "smile",
+     "label": "6 YEARS",
+     "frame": 1.0,
+     "at": [
+      2.5,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "say": "The firefighters sleep on the roof of the fire station.",
+   "shots": [
+    {
+     "place": "station",
+     "cam": "sign",
+     "sign": "FIRE STATION",
+     "signStyle": {
+      "bg": "#c8392f",
+      "ink": "#ffffff"
+     }
+    },
+    {
+     "on": "sleep",
+     "cam": "aerial",
+     "who": [
+      "fire"
+     ],
+     "face": "sleep",
+     "do": "lie",
+     "at": [
+      7.4,
+      -23
+     ],
+     "set": {
+      "fire": {
+       "float": 7.98
+      }
+     },
+     "instant": true,
+     "labelColor": "#ffffff",
+     "extras": false,
+     "frame": 0.62,
+     "fx": [
+      "zoom"
+     ],
+     "labelSeq": [
+      [
+       0,
+       "Z"
+      ],
+      [
+       0.4,
+       "ZZ"
+      ],
+      [
+       0.8,
+       "ZZZ"
+      ],
+      [
+       1.2,
+       "Z"
+      ],
+      [
+       1.6,
+       "ZZ"
+      ],
+      [
+       2.0,
+       "ZZZ"
+      ]
+     ],
+     "turn": {
+      "fire": 90
+     }
+    }
+   ]
+  },
+  {
+   "say": "Grandma baked cookies for the whole street once.",
+   "shots": [
+    {
+     "place": "street",
+     "cam": "medium",
+     "who": [
+      "grandma"
+     ],
+     "face": "happy",
+     "hold": "cookies"
+    },
+    {
+     "on": "whole",
+     "cam": "group",
+     "who": [
+      "grandma",
+      "me",
+      "fire"
+     ],
+     "face": {
+      "grandma": "shock",
+      "me": "happy",
+      "fire": "happy"
+     },
+     "extrasDo": "cheer",
+     "set": {
+      "grandma": {
+       "float": 4
+      }
+     },
+     "over": 1.2
+    }
+   ]
+  },
+  {
+   "say": "We keep her tied to the mailbox.",
+   "shots": [
+    {
+     "cam": "wide",
+     "who": [
+      "grandma"
+     ],
+     "face": "worried",
+     "has": [
+      {
+       "thing": "mailbox",
+       "at": [
+        2.2,
+        0.6
+       ]
+      }
+     ],
+     "follow": true,
+     "tether": true,
+     "frame": 1.3
+    },
+    {
+     "on": "mailbox",
+     "cam": "insert",
+     "thing": {
+      "thing": "mailbox",
+      "rope": true
+     }
+    }
+   ]
+  },
+  {
+   "say": "Me? Nobody has ever thanked me. Not once.",
+   "shots": [
+    {
+     "cam": "close",
+     "who": [
+      "me"
+     ],
+     "face": "bored"
+    },
+    {
+     "on": "nobody",
+     "cam": "face",
+     "who": [
+      "me"
+     ],
+     "face": "sad",
+     "label": "0 THANKS",
+     "labelColor": "#ff4040"
+    }
+   ]
+  },
+  {
+   "say": "I'm the only kid who walks to school.",
+   "shots": [
+    {
+     "place": "school",
+     "cam": "wide",
+     "who": [
+      "me"
+     ],
+     "face": "bored",
+     "do": "walk",
+     "extrasFloat": 3.2,
+     "extrasDo": "float"
+    },
+    {
+     "on": "walks",
+     "cam": "low",
+     "who": [
+      "me"
+     ],
+     "face": "sad",
+     "do": "walk",
+     "extrasFloat": 3.2,
+     "extrasDo": "float"
+    }
+   ]
+  },
+  {
+   "say": "Then one morning, the wind came.",
+   "shots": [
+    {
+     "place": "street",
+     "cam": "wide",
+     "who": [
+      "grandma",
+      "me",
+      "fire"
+     ],
+     "fx": [
+      "wind"
+     ],
+     "face": "worried",
+     "mood": "fog",
+     "set": {
+      "fire": {
+       "float": 1.2
+      },
+      "grandma": {
+       "float": 1.5
+      },
+      "mom": {
+       "float": 1.0
+      }
+     },
+     "instant": true
+    },
+    {
+     "on": "wind",
+     "cam": "close",
+     "who": [
+      "me"
+     ],
+     "face": "scared",
+     "do": "scared",
+     "fx": [
+      "wind"
+     ],
+     "mood": "fog"
+    }
+   ]
+  },
+  {
+   "say": "Everyone who floated got blown up into the clouds.",
+   "shots": [
+    {
+     "cam": "medium",
+     "who": [
+      "grandma"
+     ],
+     "face": "scared",
+     "do": "scream",
+     "fx": [
+      "wind"
+     ],
+     "mood": "fog",
+     "set": {
+      "grandma": {
+       "float": 14
+      },
+      "mom": {
+       "float": 14
+      },
+      "fire": {
+       "float": 14
+      }
+     },
+     "over": 2.0,
+     "extras": false,
+     "track": 0.85,
+     "frame": 1.5
+    },
+    {
+     "on": "clouds",
+     "place": "sky",
+     "cam": "group",
+     "who": [
+      "grandma",
+      "mom",
+      "fire"
+     ],
+     "face": "scared",
+     "do": "shiver",
+     "acts": {
+      "mom": "shiver",
+      "fire": "shiver"
+     },
+     "fx": [
+      "wind"
+     ],
+     "set": {
+      "grandma": {
+       "float": 0
+      },
+      "mom": {
+       "float": 0
+      },
+      "fire": {
+       "float": 0
+      }
+     },
+     "instant": true
+    }
+   ]
+  },
+  {
+   "say": "Mom. The firefighters. Grandma, still holding the mailbox.",
+   "shots": [
+    {
+     "place": "sky",
+     "cam": "close",
+     "who": [
+      "mom"
+     ],
+     "face": "scared",
+     "do": "scared",
+     "fx": [
+      "wind"
+     ]
+    },
+    {
+     "on": "firefighters",
+     "cam": "close",
+     "who": [
+      "fire"
+     ],
+     "face": "shock",
+     "do": "scream",
+     "fx": [
+      "wind"
+     ]
+    },
+    {
+     "on": "grandma",
+     "cam": "medium",
+     "who": [
+      "grandma"
+     ],
+     "face": "worried",
+     "hold": "mailbox",
+     "fx": [
+      "wind"
+     ],
+     "frame": 1.45
+    }
+   ]
+  },
+  {
+   "say": "I was the only one left on the ground.",
+   "shots": [
+    {
+     "place": "street",
+     "cam": "wide",
+     "who": [
+      "me"
+     ],
+     "face": "sad",
+     "extras": false,
+     "mood": "fog"
+    },
+    {
+     "on": "ground",
+     "cam": "top",
+     "who": [
+      "me"
+     ],
+     "face": "sad",
+     "extras": false,
+     "mood": "fog"
+    }
+   ]
+  },
+  {
+   "say": "So I grabbed a rope,",
+   "pause": 0.2,
+   "shots": [
+    {
+     "place": "street",
+     "cam": "medium",
+     "who": [
+      "me"
+     ],
+     "face": "determined",
+     "hold": "rope",
+     "extras": false
+    }
+   ]
+  },
+  {
+   "say": "and climbed the water tower.",
+   "pause": 0.25,
+   "shots": [
+    {
+     "cam": "wide",
+     "who": [
+      "me"
+     ],
+     "do": "climb",
+     "pos": {
+      "me": [
+       0,
+       0.35
+      ]
+     },
+     "turn": {
+      "me": 180
+     },
+     "set": {
+      "me": {
+       "float": [
+        0,
+        3.0
+       ]
+      }
+     },
+     "over": 1.25,
+     "has": [
+      {
+       "thing": "watertower",
+       "text": "TOWN",
+       "scale": 0.6,
+       "at": [
+        0,
+        -2.6
+       ]
+      }
+     ],
+     "extras": false,
+     "frame": 1.05,
+     "orbit": 50,
+     "still": true
+    },
+    {
+     "cam": "wide",
+     "who": [
+      "me",
+      "mom",
+      "fire",
+      "grandma"
+     ],
+     "face": {
+      "me": "determined",
+      "mom": "scared",
+      "fire": "scared",
+      "grandma": "scared"
+     },
+     "do": "point",
+     "toward": "up",
+     "acts": {
+      "mom": "scream",
+      "fire": "scream",
+      "grandma": "scream"
+     },
+     "pos": {
+      "me": [
+       0,
+       -0.4
+      ],
+      "mom": [
+       -3.5,
+       -9
+      ],
+      "fire": [
+       1.5,
+       -13
+      ],
+      "grandma": [
+       5,
+       -8
+      ]
+     },
+     "set": {
+      "me": {
+       "float": 5.48
+      },
+      "mom": {
+       "float": 12
+      },
+      "fire": {
+       "float": 14
+      },
+      "grandma": {
+       "float": 11
+      }
+     },
+     "instant": true,
+     "has": [
+      {
+       "thing": "watertower",
+       "text": "TOWN",
+       "scale": 0.6,
+       "at": [
+        0,
+        -2.6
+       ]
+      }
+     ],
+     "extras": false,
+     "frame": 1.5,
+     "on": "tower"
+    }
+   ]
+  },
+  {
+   "say": "Then I pulled them down,",
+   "pause": 0.3,
+   "shots": [
+    {
+     "cam": "wide",
+     "who": [
+      "me",
+      "mom"
+     ],
+     "face": {
+      "me": "mad",
+      "mom": "scared"
+     },
+     "do": "pull",
+     "acts": {
+      "mom": "scream"
+     },
+     "pos": {
+      "me": [
+       0,
+       -0.4
+      ],
+      "mom": [
+       -5.5,
+       -1.5
+      ]
+     },
+     "turn": {
+      "me": -70,
+      "mom": 40
+     },
+     "rope": "mom",
+     "set": {
+      "me": {
+       "float": 5.48
+      },
+      "mom": {
+       "float": [
+        13,
+        8.5
+       ]
+      }
+     },
+     "over": 1.4,
+     "has": [
+      {
+       "thing": "watertower",
+       "text": "TOWN",
+       "scale": 0.6,
+       "at": [
+        0,
+        -2.6
+       ]
+      }
+     ],
+     "extras": false,
+     "frame": 1.5,
+     "still": true
+    }
+   ]
+  },
+  {
+   "say": "one,",
+   "pause": 0.15,
+   "shots": [
+    {
+     "cam": "wide",
+     "who": [
+      "mom"
+     ],
+     "face": "shook",
+     "pos": {
+      "mom": [
+       3,
+       1
+      ]
+     },
+     "set": {
+      "mom": {
+       "float": [
+        7,
+        0
+       ]
+      },
+      "me": {
+       "float": 0
+      }
+     },
+     "over": 0.45,
+     "fx": [
+      "shake"
+     ],
+     "has": [
+      {
+       "thing": "watertower",
+       "text": "TOWN",
+       "scale": 0.6,
+       "at": [
+        0,
+        -2.6
+       ]
+      }
+     ],
+     "extras": false,
+     "do": "scared",
+     "frame": 0.8
+    }
+   ]
+  },
+  {
+   "say": "by,",
+   "pause": 0.15,
+   "shots": [
+    {
+     "cam": "wide",
+     "who": [
+      "fire"
+     ],
+     "face": "shook",
+     "set": {
+      "fire": {
+       "float": [
+        6,
+        0
+       ]
+      }
+     },
+     "over": 0.3,
+     "fx": [
+      "shake"
+     ],
+     "extras": false,
+     "do": "scared",
+     "frame": 0.8
+    }
+   ]
+  },
+  {
+   "say": "one.",
+   "pause": 0.3,
+   "shots": [
+    {
+     "cam": "wide",
+     "who": [
+      "grandma"
+     ],
+     "face": "shook",
+     "hold": "mailbox",
+     "set": {
+      "grandma": {
+       "float": [
+        6,
+        0
+       ]
+      }
+     },
+     "over": 0.3,
+     "fx": [
+      "shake"
+     ],
+     "extras": false,
+     "do": "scared",
+     "frame": 0.8
+    }
+   ]
+  },
+  {
+   "say": "All three hundred of them.",
+   "shots": [
+    {
+     "cam": "aerial",
+     "who": [
+      "me"
+     ],
+     "face": "happy",
+     "crowd": 150,
+     "extrasDo": "cheer",
+     "extras": false,
+     "labelSeq": [
+      [
+       0,
+       "100"
+      ],
+      [
+       0.35,
+       "200"
+      ],
+      [
+       0.7,
+       "300"
+      ]
+     ],
+     "labelColor": "#ffd21f"
+    }
+   ]
+  },
+  {
+   "say": "And then the whole town said it at the same time.",
+   "shots": [
+    {
+     "cam": "wide",
+     "who": [
+      "me"
+     ],
+     "turn": {
+      "me": 180
+     },
+     "crowd": 150,
+     "extrasDo": "wave",
+     "extrasFace": "smile",
+     "extras": false,
+     "frame": 1.0,
+     "do": "look"
+    },
+    {
+     "on": "same",
+     "cam": "close",
+     "who": [
+      "me"
+     ],
+     "face": "scared",
+     "label": "0 THANKS",
+     "labelColor": "#ff4040",
+     "extras": false
+    }
+   ]
+  },
+  {
+   "say": "Thank you.",
+   "chorus": true,
+   "pause": 1.7,
+   "shots": [
+    {
+     "cam": "wide",
+     "who": [
+      "mom",
+      "grandma",
+      "fire"
+     ],
+     "face": "happy",
+     "do": "talk",
+     "acts": {
+      "grandma": "talk",
+      "fire": "talk"
+     },
+     "crowd": 150,
+     "extrasDo": "shout",
+     "extrasFace": "happy",
+     "fx": [
+      "hearts"
+     ],
+     "labelSeq": [
+      [
+       0,
+       "+1"
+      ],
+      [
+       0.25,
+       "+300"
+      ],
+      [
+       0.55,
+       "+9,999"
+      ]
+     ],
+     "labelColor": "#ffd21f",
+     "extras": false
+    },
+    {
+     "wait": 1.0,
+     "cam": "medium",
+     "track": true,
+     "who": [
+      "me"
+     ],
+     "faceSeq": [
+      [
+       0,
+       "shock"
+      ],
+      [
+       0.55,
+       "yell"
+      ],
+      [
+       1.35,
+       "thrilled"
+      ],
+      [
+       2.0,
+       "bored"
+      ]
+     ],
+     "do": "scared",
+     "set": {
+      "me": {
+       "float": [
+        0,
+        12
+       ]
+      }
+     },
+     "over": 2.2,
+     "ease": "in",
+     "crowd": 150,
+     "extrasDo": "cheer",
+     "extras": false,
+     "sfx": "rise"
+    }
+   ]
+  },
+  {
+   "say": "Whoa.",
+   "pause": 0.8,
+   "shots": [
+    {
+     "place": "sky",
+     "cam": "low",
+     "track": true,
+     "who": [
+      "me"
+     ],
+     "faceSeq": [
+      [
+       0,
+       "scared"
+      ],
+      [
+       1.0,
+       "bored"
+      ]
+     ],
+     "do": "scared",
+     "set": {
+      "me": {
+       "float": [
+        4,
+        9
+       ]
+      }
+     },
+     "over": 2.0,
+     "fx": []
+    }
+   ]
+  },
+  {
+   "say": "Now I live on the moon.",
+   "shots": [
+    {
+     "place": "moon",
+     "cam": "wide",
+     "who": [
+      "me"
+     ],
+     "face": "bored",
+     "do": "sit",
+     "set": {
+      "me": {
+       "float": 0
+      }
+     },
+     "instant": true,
+     "frame": 0.55,
+     "whip": false,
+     "has": [
+      {
+       "thing": "sign",
+       "text": "NO THANKS",
+       "at": [
+        1.75,
+        -5.5
+       ],
+       "scale": 0.42
+      }
+     ]
+    },
+    {
+     "cam": "medium",
+     "who": [
+      "me"
+     ],
+     "faceSeq": [
+      [
+       0,
+       "bored"
+      ],
+      [
+       0.55,
+       "shock"
+      ],
+      [
+       1.05,
+       "bored"
+      ]
+     ],
+     "do": "sit",
+     "label": "+1 THANKS",
+     "labelColor": "#59e05a",
+     "set": {
+      "me": {
+       "float": [
+        0,
+        0.5
+       ]
+      }
+     },
+     "over": 0.4,
+     "after": 0.3,
+     "wait": 0.8,
+     "sfx": "chime"
+    }
+   ]
+  }
+ ]
+}
