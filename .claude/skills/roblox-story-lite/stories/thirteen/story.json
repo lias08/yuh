@@ -1,26 +1,35 @@
 {
  "title": "In this town, everyone gets one wish at 13",
  "narrator": "me",
- "music": "happy",
+ "music": "mystery",
+ "voice": {
+  "provider": "elevenlabs",
+  "shift": 5.5,
+  "speed": 1.15
+ },
  "keys": [
   "wish",
   "wishes",
   "thirteenth",
   "thirteen",
-  "one",
-  "forever",
-  "tall",
-  "door",
-  "twenty",
-  "money",
-  "coins",
-  "dog",
+  "rule",
+  "never",
+  "two",
   "hundred",
-  "sixty",
-  "undo",
-  "poof",
-  "saving",
-  "grandma"
+  "coins",
+  "fifty",
+  "froze",
+  "frozen",
+  "year",
+  "midnight",
+  "candles",
+  "grandma",
+  "kid",
+  "again",
+  "hundred",
+  "wake",
+  "unfroze",
+  "ninety-nine"
  ],
  "cast": {
   "me": {
@@ -54,10 +63,7 @@
    "acc": [
     "earrings"
    ],
-   "accColor": "#ffd34d",
-   "traits": {
-    "size": 1.6
-   }
+   "accColor": "#ffd34d"
   },
   "mayor": {
    "kind": "adult",
@@ -113,14 +119,27 @@
    ],
    "accColor": "#7fd1c8",
    "cardigan": "#d9a6e8"
+  },
+  "young": {
+   "kind": "kid",
+   "skin": "fair",
+   "shirt": "#b07cc6",
+   "top": "dress",
+   "hair": "pigtails",
+   "hairColor": "#6b4226",
+   "glasses": true,
+   "persona": "smug",
+   "print": "flowers",
+   "printColor": "#f3d1f7",
+   "acc": [
+    "necklace"
+   ],
+   "accColor": "#7fd1c8"
   }
  },
  "places": {
   "kitchen": {
    "kind": "kitchen"
-  },
-  "home": {
-   "kind": "living"
   },
   "square": {
    "kind": "square",
@@ -135,6 +154,14 @@
   },
   "room": {
    "kind": "bedroom",
+   "time": "night"
+  },
+  "town": {
+   "kind": "square",
+   "signs": [
+    "TOWN HALL"
+   ],
+   "extras": 10,
    "time": "night"
   }
  },
@@ -179,128 +206,54 @@
     },
     {
      "on": "true",
-     "place": "home",
-     "cam": "wide",
-     "who": [
-      "mom",
-      "grandma"
-     ],
-     "face": {
-      "mom": "shock",
-      "grandma": "shock"
-     },
-     "set": {
-      "mom": {
-       "size": [
-        1,
-        1.6
-       ]
-      }
-     },
-     "poof": true
-    }
-   ]
-  },
-  {
-   "say": "One wish. One chance. Get it wrong, and you're stuck with it forever.",
-   "shots": [
-    {
-     "cam": "insert",
-     "thing": {
-      "thing": "star",
-      "text": "1 WISH",
-      "spin": true,
-      "color": "#ffd21f"
-     }
-    },
-    {
-     "on": "wrong",
-     "cam": "close",
-     "who": [
-      "mom"
-     ],
-     "face": "nervous"
-    },
-    {
-     "on": "forever",
-     "cam": "face",
-     "who": [
-      "mom"
-     ],
-     "face": "sad",
-     "label": "FOREVER",
-     "labelColor": "#ff4040"
-    }
-   ]
-  },
-  {
-   "say": "My mom wished to be tall. She hasn't fit through a door in twenty years.",
-   "shots": [
-    {
-     "cam": "wide",
-     "who": [
-      "mom",
-      "grandma"
-     ],
-     "face": {
-      "mom": "proud",
-      "grandma": "smile"
-     },
-     "do": "flex",
-     "frame": 1.0
-    },
-    {
-     "on": "door",
-     "cam": "insert",
-     "thing": {
-      "thing": "door",
-      "text": "TOO SMALL"
-     }
-    },
-    {
-     "on": "twenty",
-     "cam": "close",
-     "who": [
-      "mom"
-     ],
-     "face": "bored",
-     "label": "20 YEARS",
-     "labelColor": "#ffd21f"
-    }
-   ]
-  },
-  {
-   "say": "The mayor wished for money. Now he sneezes coins.",
-   "shots": [
-    {
-     "place": "square",
      "cam": "medium",
      "who": [
-      "mayor"
-     ],
-     "face": "smirk",
-     "hold": "moneypile"
-    },
-    {
-     "on": "sneezes",
-     "cam": "close",
-     "who": [
-      "mayor"
+      "bro"
      ],
      "face": "shock",
-     "label": "ACHOO!",
+     "has": [
+      {
+       "thing": "dog",
+       "at": [
+        1.6,
+        0.4
+       ]
+      }
+     ],
      "fx": [
-      "money",
-      "shake"
-     ]
+      "poof"
+     ],
+     "frame": 1.25
+    }
+   ]
+  },
+  {
+   "say": "There's only one rule. Never wish for more wishes.",
+   "shots": [
+    {
+     "cam": "sign",
+     "sign": "RULE #1",
+     "signStyle": {
+      "bg": "#c8392f",
+      "ink": "#ffffff"
+     }
     },
     {
-     "on": "coins",
-     "cam": "insert",
-     "thing": {
-      "thing": "coin",
-      "fall": true
+     "on": "never",
+     "cam": "sign",
+     "sign": "NEVER WISH FOR\nMORE WISHES",
+     "signStyle": {
+      "bg": "#c8392f",
+      "ink": "#ffffff"
      }
+    },
+    {
+     "on": "more",
+     "cam": "close",
+     "who": [
+      "grandma"
+     ],
+     "face": "nervous"
     }
    ]
   },
@@ -448,7 +401,103 @@
    ]
   },
   {
-   "say": "Me? I turn thirteen tomorrow.",
+   "say": "The mayor wished for money. Now he sneezes coins.",
+   "shots": [
+    {
+     "place": "square",
+     "cam": "medium",
+     "who": [
+      "mayor"
+     ],
+     "face": "smirk",
+     "hold": "moneypile"
+    },
+    {
+     "on": "sneezes",
+     "cam": "close",
+     "who": [
+      "mayor"
+     ],
+     "face": "shock",
+     "label": "ACHOO!",
+     "fx": [
+      "money",
+      "shake"
+     ]
+    },
+    {
+     "on": "coins",
+     "cam": "insert",
+     "thing": {
+      "thing": "coin",
+      "fall": true
+     }
+    }
+   ]
+  },
+  {
+   "say": "Only one kid ever broke the rule. Fifty years ago.",
+   "shots": [
+    {
+     "cam": "medium",
+     "who": [
+      "young"
+     ],
+     "face": "grin",
+     "do": "talk",
+     "hold": {
+      "thing": "star",
+      "color": "#ffd21f"
+     },
+     "mood": "memory"
+    },
+    {
+     "on": "fifty",
+     "cam": "close",
+     "who": [
+      "young"
+     ],
+     "face": "smirk",
+     "label": "50 YEARS AGO",
+     "labelColor": "#ffd21f",
+     "mood": "memory"
+    }
+   ]
+  },
+  {
+   "say": "The whole town froze. For a whole year.",
+   "shots": [
+    {
+     "cam": "wide",
+     "who": [
+      "young"
+     ],
+     "face": "shock",
+     "mood": "memory",
+     "fx": [
+      "flash"
+     ],
+     "label": "FROZEN",
+     "labelColor": "#9fe3ff",
+     "gesture": false,
+     "punch": false,
+     "extrasDo": "idle",
+     "extrasFace": "shock"
+    },
+    {
+     "on": "year",
+     "cam": "insert",
+     "thing": {
+      "thing": "clock",
+      "text": "1 YEAR",
+      "spin": true
+     },
+     "mood": "memory"
+    }
+   ]
+  },
+  {
+   "say": "Me? Tonight I turn thirteen.",
    "shots": [
     {
      "place": "room",
@@ -472,98 +521,173 @@
    ]
   },
   {
-   "say": "I made a list of a hundred wishes. I crossed out every single one.",
+   "say": "At midnight, the candles on my cake lit up by themselves.",
    "shots": [
     {
-     "cam": "medium",
-     "who": [
-      "me"
-     ],
-     "face": "confused",
-     "hold": {
-      "thing": "note",
-      "text": "100 WISHES"
-     },
-     "do": "think"
-    },
-    {
-     "on": "crossed",
      "cam": "insert",
      "thing": {
-      "thing": "note",
-      "text": "NO\nNO\nNO"
+      "thing": "clock",
+      "text": "12:00"
      }
     },
     {
-     "on": "every",
+     "on": "candles",
+     "cam": "insert",
+     "thing": {
+      "thing": "cake",
+      "text": "13"
+     },
+     "fx": [
+      "flash"
+     ]
+    },
+    {
+     "on": "themselves",
      "cam": "face",
      "who": [
       "me"
      ],
-     "face": "sad"
+     "face": "scared"
     }
    ]
   },
   {
-   "say": "That night, grandma knocked on my door.",
+   "say": "I looked outside. Everyone was frozen.",
+   "shots": [
+    {
+     "cam": "close",
+     "who": [
+      "me"
+     ],
+     "face": "worried",
+     "do": "look"
+    },
+    {
+     "on": "everyone",
+     "place": "town",
+     "cam": "wide",
+     "who": [
+      "mom"
+     ],
+     "face": "shock",
+     "still": true,
+     "label": "FROZEN",
+     "labelColor": "#9fe3ff",
+     "gesture": false,
+     "punch": false,
+     "extrasDo": "idle",
+     "extrasFace": "shock"
+    }
+   ]
+  },
+  {
+   "say": "Mom. The mayor. My brother, still hugging a dog.",
+   "shots": [
+    {
+     "cam": "close",
+     "who": [
+      "mom"
+     ],
+     "face": "shock",
+     "still": true,
+     "gesture": false,
+     "punch": false,
+     "extrasDo": "idle",
+     "extrasFace": "shock"
+    },
+    {
+     "on": "mayor",
+     "cam": "close",
+     "who": [
+      "mayor"
+     ],
+     "face": "shock",
+     "still": true,
+     "label": "ACHOO!",
+     "gesture": false,
+     "punch": false,
+     "extrasDo": "idle",
+     "extrasFace": "shock"
+    },
+    {
+     "on": "brother",
+     "cam": "medium",
+     "who": [
+      "bro"
+     ],
+     "face": "shock",
+     "hold": "dog",
+     "still": true,
+     "frame": 1.2,
+     "gesture": false,
+     "punch": false,
+     "extrasDo": "idle",
+     "extrasFace": "shock"
+    }
+   ]
+  },
+  {
+   "say": "Only one person was still moving. Grandma.",
    "shots": [
     {
      "cam": "wide",
      "who": [
-      "me"
+      "grandma"
      ],
-     "face": "sad",
-     "do": "sit"
+     "face": "neutral",
+     "do": "walk",
+     "gesture": false,
+     "punch": false,
+     "extrasDo": "idle",
+     "extrasFace": "shock"
     },
     {
-     "on": "knocked",
-     "cam": "medium",
+     "on": "grandma",
+     "cam": "close",
      "who": [
       "grandma"
      ],
-     "face": "smile",
-     "do": "knock",
-     "has": [
-      {
-       "thing": "door",
-       "at": [
-        -1.6,
-        -0.6
-       ]
-      }
-     ]
+     "face": "smirk"
     }
    ]
   },
   {
-   "say": "She never used her wish. She saved it for sixty years.",
+   "say": "I was that kid, she said. And I just did it again.",
    "shots": [
     {
+     "place": "room",
      "cam": "two",
      "who": [
       "grandma",
       "me"
      ],
      "face": {
-      "grandma": "smile",
-      "me": "confused"
+      "grandma": "smirk",
+      "me": "shock"
      },
      "do": "talk"
     },
     {
-     "on": "saved",
+     "on": "kid",
+     "cam": "close",
+     "who": [
+      "young"
+     ],
+     "face": "grin",
+     "mood": "memory"
+    },
+    {
+     "on": "again",
      "cam": "close",
      "who": [
       "grandma"
      ],
-     "face": "proud",
-     "label": "60 YEARS",
-     "labelColor": "#ffd21f"
+     "face": "evil"
     }
    ]
   },
   {
-   "say": "And she gave it to me.",
+   "say": "For you. A hundred wishes.",
    "shots": [
     {
      "cam": "two",
@@ -582,29 +706,13 @@
      }
     },
     {
-     "on": "me",
-     "cam": "close",
-     "who": [
-      "me"
-     ],
-     "face": "shock",
-     "fx": [
-      "flash"
-     ]
-    }
-   ]
-  },
-  {
-   "say": "Two wishes.",
-   "pause": 0.3,
-   "shots": [
-    {
+     "on": "hundred",
      "cam": "face",
      "who": [
       "me"
      ],
      "face": "thrilled",
-     "label": "2 WISHES",
+     "label": "100 WISHES",
      "labelColor": "#ffd21f",
      "fx": [
       "zoom"
@@ -613,10 +721,9 @@
    ]
   },
   {
-   "say": "The next morning, I blew out the candles.",
+   "say": "So I blew out the candles. First wish: wake everyone up.",
    "shots": [
     {
-     "place": "kitchen",
      "cam": "medium",
      "who": [
       "me"
@@ -632,381 +739,68 @@
      "cam": "insert",
      "thing": {
       "thing": "cake",
-      "text": "13",
-      "spin": true
-     }
-    }
-   ]
-  },
-  {
-   "say": "First wish: everyone in town gets to undo theirs.",
-   "shots": [
+      "text": "13"
+     },
+     "fx": [
+      "poof"
+     ]
+    },
     {
+     "on": "wake",
      "cam": "close",
      "who": [
       "me"
      ],
      "face": "determined",
      "do": "talk"
-    },
-    {
-     "on": "everyone",
-     "place": "square",
-     "cam": "wide",
-     "who": [
-      "mayor"
-     ],
-     "face": "shock",
-     "extrasFace": "shock",
-     "extrasDo": "look"
-    },
-    {
-     "on": "undo",
-     "cam": "sign",
-     "sign": "UNDO\nYOUR WISH",
-     "signStyle": {
-      "bg": "#7d5bd6",
-      "ink": "#ffffff"
-     }
     }
    ]
   },
   {
-   "say": "Poof. Mom fit through the door. The mayor stopped sneezing.",
+   "say": "The whole town unfroze.",
    "shots": [
     {
-     "place": "home",
-     "cam": "two",
+     "place": "square",
+     "cam": "wide",
      "who": [
       "mom",
-      "grandma"
-     ],
-     "face": {
-      "mom": "shock",
-      "grandma": "happy"
-     },
-     "set": {
-      "mom": {
-       "size": 1
-      }
-     },
-     "poof": true
-    },
-    {
-     "on": "door",
-     "cam": "medium",
-     "who": [
-      "mom"
-     ],
-     "face": "laugh",
-     "do": "cheer"
-    },
-    {
-     "on": "mayor",
-     "place": "square",
-     "cam": "medium",
-     "who": [
+      "bro",
       "mayor"
      ],
-     "face": "happy",
-     "do": "wave"
-    }
-   ]
-  },
-  {
-   "say": "The dogs? My brother kept them all.",
-   "shots": [
-    {
-     "place": "park",
-     "cam": "wide",
-     "who": [
-      "bro"
-     ],
-     "face": "love",
-     "has": [
-      {
-       "thing": "dog",
-       "at": [
-        -3.1,
-        -1.8
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        -1.6,
-        -1.3
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        1.5,
-        -6.4
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        -5.8,
-        1.0
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        -2.9,
-        -4.8
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        5.9,
-        -2.5
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        4.0,
-        -2.5
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        1.7,
-        -5.6
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        1.6,
-        1.2
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        2.1,
-        -6.4
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        3.1,
-        -1.4
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        -2.4,
-        -6.7
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        4.4,
-        -2.5
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        2.6,
-        1.3
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        2.6,
-        1.8
-       ]
-      }
-     ],
-     "fx": [
-      "hearts"
-     ],
-     "extras": false,
-     "frame": 1.1
-    },
-    {
-     "on": "kept",
-     "cam": "close",
-     "who": [
-      "bro"
-     ],
-     "face": "grin",
-     "label": "200 DOGS",
-     "labelColor": "#ffd21f",
-     "has": [
-      {
-       "thing": "dog",
-       "at": [
-        -3.1,
-        -1.8
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        -1.6,
-        -1.3
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        1.5,
-        -6.4
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        -5.8,
-        1.0
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        -2.9,
-        -4.8
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        5.9,
-        -2.5
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        4.0,
-        -2.5
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        1.7,
-        -5.6
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        1.6,
-        1.2
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        2.1,
-        -6.4
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        3.1,
-        -1.4
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        -2.4,
-        -6.7
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        4.4,
-        -2.5
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        2.6,
-        1.3
-       ]
-      },
-      {
-       "thing": "dog",
-       "at": [
-        2.6,
-        1.8
-       ]
-      }
-     ],
-     "extras": false
-    }
-   ]
-  },
-  {
-   "say": "And my second wish?",
-   "shots": [
-    {
-     "place": "room",
-     "cam": "close",
-     "who": [
-      "me"
-     ],
-     "face": "smirk",
-     "mood": "dusk"
-    }
-   ]
-  },
-  {
-   "say": "I'm saving it. Just like grandma did.",
-   "shots": [
-    {
-     "cam": "two",
-     "who": [
-      "me",
-      "grandma"
-     ],
      "face": {
-      "me": "happy",
-      "grandma": "love"
+      "mom": "happy",
+      "bro": "happy",
+      "mayor": "laugh"
      },
-     "do": "hug",
-     "acts": {
-      "grandma": "hug"
-     }
-    },
-    {
-     "on": "grandma",
-     "cam": "medium",
-     "who": [
-      "me"
-     ],
-     "face": "smile",
-     "label": "1 WISH LEFT",
-     "labelColor": "#ffd21f",
+     "extrasDo": "cheer",
      "fx": [
-      "hearts"
+      "confetti"
      ]
     }
    ]
+  },
+  {
+   "say": "Grandma winked. Ninety-nine left.",
+   "pause": 0.6,
+   "shots": [
+    {
+     "cam": "close",
+     "who": [
+      "grandma"
+     ],
+     "face": "smirk"
+    },
+    {
+     "on": "ninety-nine",
+     "cam": "face",
+     "who": [
+      "me"
+     ],
+     "face": "grin",
+     "label": "99 WISHES",
+     "labelColor": "#ffd21f"
+    }
+   ]
   }
- ],
- "voice": {
-  "provider": "elevenlabs",
-  "shift": 5.5,
-  "speed": 1.15
- }
+ ]
 }
