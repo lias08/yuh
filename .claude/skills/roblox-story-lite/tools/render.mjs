@@ -22,7 +22,7 @@ const ARGS = ['--allow-file-access-from-files', '--mute-audio', '--use-angle=met
 const t0 = Date.now();
 
 async function open() {
-  const b = await chromium.launch({ args: ARGS });
+  const b = await chromium.launch({ args: ARGS, ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}) });
   const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   p.on('pageerror', (e) => console.error('[page error]', e.message));
   p.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.error('[page]', m.text()); });

@@ -21,7 +21,7 @@ const story = JSON.parse(readFileSync(join(DIR, 'story.json'), 'utf8'));
 function loadEnv() { for (const f of [join(DIR, '.env'), join(SKILL, '.env'), join(process.cwd(), '.env'), join(homedir(), '.env')]) { if (!existsSync(f)) continue; for (const l of readFileSync(f, 'utf8').split(/\r?\n/)) { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/); if (m && !process.env[m[1]] && m[2]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, ''); } } }
 loadEnv();
 const V = story.voice || {};
-const provider = 'free'; // lite: free Microsoft voice only (the full skill adds ElevenLabs)
+const provider = opt.provider || V.provider || 'free';
 const FREE_DEFAULT = 'en-US-AndrewMultilingualNeural';
 const voiceId = opt.voice || (provider === 'free' ? (V.free || FREE_DEFAULT) : (V.elevenlabs || 'pNInz6obpgDQGcFmaJgB'));
 const rate = opt.rate || V.rate || (provider === 'free' ? '+12%' : null);
