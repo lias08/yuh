@@ -23,8 +23,8 @@ loadEnv();
 const V = story.voice || {};
 const provider = opt.provider || V.provider || 'free';
 const FREE_DEFAULT = 'en-US-AndrewMultilingualNeural';
-const voiceId = opt.voice || (provider === 'free' ? (V.free || FREE_DEFAULT) : (V.elevenlabs || 'pNInz6obpgDQGcFmaJgB'));
-const rate = opt.rate || V.rate || (provider === 'free' ? '+12%' : null);
+const voiceId = opt.voice || (provider === 'free' ? (V.free || FREE_DEFAULT) : provider === 'tiktok' ? (V.tiktok || 'en_us_002') : (V.elevenlabs || 'pNInz6obpgDQGcFmaJgB'));
+const rate = opt.rate || V.rate || (provider === 'free' || provider === 'tiktok' ? '+12%' : null);
 const pitch = opt.pitch || V.pitch || '+0Hz';
 const pause = +(opt.pause || V.pause || 0.12);
 const ff = (args) => { const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...args]); if (r.status) throw new Error('ffmpeg: ' + r.stderr); };
@@ -49,6 +49,15 @@ async function elevenLine(text) {
   const d = await r.json(), a = d.alignment || d.normalized_alignment, words = []; let cur = null;
   a.characters.forEach((ch, i) => { if (/\s/.test(ch)) { if (cur) { words.push(cur); cur = null; } return; } if (!cur) cur = { w: '', t: a.character_start_times_seconds[i], e: 0 }; cur.w += ch; cur.e = a.character_end_times_seconds[i]; }); if (cur) words.push(cur);
   return { audio: Buffer.from(d.audio_base64, 'base64'), ext: 'mp3', words };
+}
+
+async function tiktokLine(text) { // classic TikTok narrator voice via the public weilnet TTS service (no key; no word times, so estimate() spreads the words)
+  const r = await fetch('https://tiktok-tts.weilnet.workers.dev/api/generation', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, voice: voiceId }) });
+  if (!r.ok) throw new Error(`TikTok TTS ${r.status}: ${(await r.text()).slice(0, 300)}`);
+  const d = await r.json(); if (!d.success || !d.data) throw new Error('TikTok TTS: ' + (d.error || 'no audio'));
+  const src = join(CACHE, 'tt.tmp.mp3'), dst = join(CACHE, 'tt.fast.mp3'); writeFileSync(src, Buffer.from(d.data, 'base64'));
+  const speed = 1 + (parseFloat(rate || '0') || 0) / 100; ff(['-i', src, '-af', `atempo=${speed.toFixed(3)}`, dst]);
+  return { audio: readFileSync(dst), ext: 'mp3', words: [] };
 }
 
 // give every written word a time, using the TTS word times as anchors
@@ -78,7 +87,7 @@ for (let li = 0; li < lines.length; li++) {
   const wav = join(CACHE, key + '.wav'), meta = join(CACHE, key + '.json');
   if (!existsSync(wav) || !existsSync(meta)) {
     process.stdout.write(`voicing ${li + 1}/${lines.length}: ${text.slice(0, 60)}\n`);
-    let r; for (let k = 0; k < 4; k++) { try { r = provider === 'elevenlabs' ? await elevenLine(text) : await edgeLine(text); break; } catch (e) { if (k === 3 || /API_KEY|401|402/.test(e.message)) { console.error('VOICE FAILED:', e.message); process.exit(1); } await new Promise((ok) => setTimeout(ok, 1500)); } }
+    let r; for (let k = 0; k < 4; k++) { try { r = provider === 'elevenlabs' ? await elevenLine(text) : provider === 'tiktok' ? await tiktokLine(text) : await edgeLine(text); break; } catch (e) { if (k === 3 || /API_KEY|401|402/.test(e.message)) { console.error('VOICE FAILED:', e.message); process.exit(1); } await new Promise((ok) => setTimeout(ok, 1500)); } }
     const raw = join(CACHE, key + '.' + r.ext); writeFileSync(raw, r.audio);
     // trim leading/trailing silence, keep the word times consistent
     const lead = r.words.length ? Math.max(0, r.words[0].t - 0.04) : 0;
