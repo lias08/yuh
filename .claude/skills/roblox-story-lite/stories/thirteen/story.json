@@ -1005,8 +1005,7 @@
   }
  ],
  "voice": {
-  "provider": "tiktok",
-  "tiktok": "en_us_002",
-  "rate": "+20%"
+  "provider": "elevenlabs",
+  "shift": 7
  }
 }
