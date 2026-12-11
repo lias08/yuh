@@ -1,0 +1,735 @@
+{
+ "title": "In this town, everyone gets a power from E to SSS",
+ "narrator": "me",
+ "music": "mystery",
+ "voice": {
+  "provider": "tiktok",
+  "tiktok": "en_us_006",
+  "rate": "+15%"
+ },
+ "keys": [
+  "power",
+  "E",
+  "SSS",
+  "S",
+  "fly",
+  "time",
+  "flower",
+  "bottom",
+  "monster",
+  "ate",
+  "bigger",
+  "doubled",
+  "except",
+  "tiny",
+  "nose",
+  "moon",
+  "upside"
+ ],
+ "cast": {
+  "me": {
+   "kind": "kid",
+   "skin": "light",
+   "shirt": "#7d5bd6",
+   "top": "hoodie",
+   "pants": "#2b3550",
+   "jeans": true,
+   "hair": "spiky",
+   "hairColor": "#3b2416",
+   "persona": "sweet",
+   "acc": [
+    "headphones"
+   ],
+   "accColor": "#f0a32a",
+   "print": "stars",
+   "printColor": "#b9a2f5"
+  },
+  "bro": {
+   "kind": "kid",
+   "skin": "light",
+   "shirt": "#e14b4b",
+   "top": "jersey",
+   "number": "13",
+   "pants": "#4a4f5c",
+   "hair": "spiky",
+   "hairColor": "#3b2416",
+   "hat": "cap",
+   "hatColor": "#2f7de1",
+   "persona": "goofy",
+   "acc": [
+    "backpack"
+   ],
+   "accColor": "#2fae62"
+  },
+  "mayor": {
+   "kind": "adult",
+   "skin": "fair",
+   "shirt": "#2b2f3c",
+   "top": "suit",
+   "tie": "#c8392f",
+   "pants": "#2b2f3c",
+   "hair": "short",
+   "hairColor": "#8a8a8a",
+   "hat": "tophat",
+   "hatColor": "#1b1b1b",
+   "persona": "smug",
+   "acc": [
+    "moustache",
+    "badge"
+   ],
+   "accColor": "#ffd34d",
+   "traits": {
+    "belly": 1.3
+   }
+  }
+ },
+ "places": {
+  "square": {
+   "kind": "square",
+   "signs": [
+    "TOWN HALL"
+   ],
+   "extras": 10
+  },
+  "park": {
+   "kind": "park",
+   "extras": 4
+  },
+  "home": {
+   "kind": "bedroom"
+  },
+  "school": {
+   "kind": "hallway",
+   "banner": "POWER RANKS"
+  },
+  "town": {
+   "kind": "street",
+   "time": "night",
+   "shops": [
+    "BAKERY",
+    "POST",
+    "CAFE",
+    "TOYS"
+   ],
+   "extras": 10
+  },
+  "moon": {
+   "kind": "space",
+   "extras": 0
+  }
+ },
+ "lines": [
+  {
+   "say": "In this town, everyone gets a power on their thirteenth birthday. Ranked from E to SSS.",
+   "shots": [
+    {
+     "place": "park",
+     "cam": "wide",
+     "who": [
+      "bro"
+     ],
+     "face": "cool",
+     "do": "float",
+     "set": {
+      "bro": {
+       "float": [
+        0,
+        3
+       ]
+      }
+     },
+     "over": 1.0,
+     "label": "S RANK",
+     "labelColor": "#ffd21f",
+     "follow": true,
+     "frame": 1.3
+    },
+    {
+     "on": "thirteenth",
+     "cam": "close",
+     "who": [
+      "bro"
+     ],
+     "face": "grin",
+     "fx": [
+      "zoom"
+     ],
+     "frame": 1.1,
+     "set": {
+      "bro": {
+       "float": 0
+      }
+     },
+     "instant": true
+    },
+    {
+     "on": "ranked",
+     "cam": "sign",
+     "sign": "E  D  C  B  A\nS  SS  SSS",
+     "signStyle": {
+      "bg": "#1b1b1b",
+      "ink": "#ffd21f"
+     }
+    }
+   ]
+  },
+  {
+   "say": "SSS can stop time. E can barely do anything.",
+   "shots": [
+    {
+     "place": "square",
+     "cam": "close",
+     "who": [
+      "mayor"
+     ],
+     "face": "evil",
+     "label": "SSS",
+     "labelColor": "#ffd21f",
+     "fx": [
+      "flash"
+     ]
+    },
+    {
+     "on": "E",
+     "cam": "face",
+     "who": [
+      "me"
+     ],
+     "face": "nervous",
+     "label": "E",
+     "labelColor": "#ff4040"
+    }
+   ]
+  },
+  {
+   "say": "My brother is S rank. He can fly.",
+   "shots": [
+    {
+     "place": "park",
+     "cam": "medium",
+     "who": [
+      "bro"
+     ],
+     "face": "proud",
+     "do": "flex",
+     "set": {
+      "bro": {
+       "float": 0
+      }
+     },
+     "instant": true,
+     "label": "S RANK",
+     "labelColor": "#ffd21f"
+    },
+    {
+     "on": "fly",
+     "cam": "wide",
+     "who": [
+      "bro"
+     ],
+     "face": "thrilled",
+     "do": "float",
+     "set": {
+      "bro": {
+       "float": [
+        0,
+        5
+       ]
+      }
+     },
+     "over": 1.2,
+     "follow": true,
+     "frame": 1.3
+    }
+   ]
+  },
+  {
+   "say": "The mayor is SSS. He stops time whenever he's late.",
+   "shots": [
+    {
+     "place": "square",
+     "cam": "medium",
+     "who": [
+      "mayor"
+     ],
+     "face": "smirk",
+     "label": "SSS",
+     "labelColor": "#ffd21f",
+     "extrasDo": "idle",
+     "gesture": false
+    },
+    {
+     "on": "stops",
+     "cam": "insert",
+     "thing": {
+      "thing": "clock",
+      "spin": true
+     }
+    },
+    {
+     "on": "late",
+     "cam": "close",
+     "who": [
+      "mayor"
+     ],
+     "face": "cool",
+     "extrasDo": "idle",
+     "gesture": false
+    }
+   ]
+  },
+  {
+   "say": "Me? E rank. I can grow one flower. Slowly.",
+   "shots": [
+    {
+     "place": "home",
+     "cam": "medium",
+     "who": [
+      "me"
+     ],
+     "face": "bored",
+     "label": "E RANK",
+     "labelColor": "#ff4040"
+    },
+    {
+     "on": "flower",
+     "cam": "insert",
+     "thing": {
+      "thing": "flower",
+      "scale": 0.6
+     }
+    },
+    {
+     "on": "slowly",
+     "cam": "face",
+     "who": [
+      "me"
+     ],
+     "face": "sad"
+    }
+   ]
+  },
+  {
+   "say": "They put my name at the very bottom of the board.",
+   "shots": [
+    {
+     "place": "school",
+     "cam": "wide",
+     "who": [
+      "me"
+     ],
+     "face": "sad",
+     "extrasDo": "laugh",
+     "extrasFace": "laugh"
+    },
+    {
+     "on": "bottom",
+     "cam": "sign",
+     "sign": "RANK E:\nME",
+     "signStyle": {
+      "bg": "#ff4040",
+      "ink": "#ffffff"
+     }
+    }
+   ]
+  },
+  {
+   "say": "Then one night, a monster came to town.",
+   "shots": [
+    {
+     "place": "town",
+     "cam": "wide",
+     "who": [
+      "me"
+     ],
+     "face": "scared",
+     "extrasDo": "scared",
+     "extrasFace": "scared",
+     "fx": [
+      "shake"
+     ]
+    },
+    {
+     "cam": "wide",
+     "who": [
+      "me"
+     ],
+     "has": [
+      {
+       "thing": "monster",
+       "scale": 1.5,
+       "at": [
+        0,
+        -6
+       ]
+      }
+     ],
+     "frame": 1.7,
+     "extras": false,
+     "on": "monster",
+     "face": "scared",
+     "do": "scared",
+     "fx": [
+      "shake"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "It ate powers. The stronger the power, the bigger it got.",
+   "shots": [
+    {
+     "cam": "wide",
+     "who": [
+      "me"
+     ],
+     "has": [
+      {
+       "thing": "monster",
+       "scale": 1.5,
+       "at": [
+        0,
+        -6
+       ]
+      }
+     ],
+     "frame": 1.7,
+     "extras": false,
+     "face": "scared"
+    },
+    {
+     "on": "stronger",
+     "cam": "close",
+     "who": [
+      "me"
+     ],
+     "face": "shock"
+    },
+    {
+     "cam": "wide",
+     "who": [
+      "me"
+     ],
+     "has": [
+      {
+       "thing": "monster",
+       "scale": 2.3,
+       "at": [
+        0,
+        -8
+       ]
+      }
+     ],
+     "frame": 1.7,
+     "extras": false,
+     "on": "bigger",
+     "face": "shock",
+     "fx": [
+      "shake"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "The mayor stopped time. The monster ate it and doubled in size.",
+   "shots": [
+    {
+     "cam": "medium",
+     "who": [
+      "mayor"
+     ],
+     "face": "determined",
+     "hold": "clock",
+     "fx": [
+      "flash"
+     ]
+    },
+    {
+     "cam": "wide",
+     "who": [
+      "mayor"
+     ],
+     "has": [
+      {
+       "thing": "monster",
+       "scale": 2.3,
+       "at": [
+        0,
+        -8
+       ]
+      }
+     ],
+     "frame": 1.7,
+     "extras": false,
+     "on": "ate",
+     "face": "shock"
+    },
+    {
+     "cam": "wide",
+     "who": [
+      "mayor"
+     ],
+     "has": [
+      {
+       "thing": "monster",
+       "scale": 3.2,
+       "at": [
+        0,
+        -11
+       ]
+      }
+     ],
+     "frame": 1.7,
+     "extras": false,
+     "on": "doubled",
+     "face": "scared",
+     "do": "scared",
+     "fx": [
+      "shake"
+     ],
+     "label": "x2",
+     "labelColor": "#ff4040"
+    }
+   ]
+  },
+  {
+   "say": "My brother flew at it. Now it can fly too.",
+   "shots": [
+    {
+     "cam": "wide",
+     "who": [
+      "bro"
+     ],
+     "face": "angry",
+     "do": "float",
+     "set": {
+      "bro": {
+       "float": [
+        1,
+        4
+       ]
+      }
+     },
+     "over": 0.8,
+     "follow": true,
+     "frame": 1.7,
+     "extras": false,
+     "has": [
+      {
+       "thing": "monster",
+       "scale": 3.2,
+       "at": [
+        0,
+        -11
+       ]
+      }
+     ]
+    },
+    {
+     "cam": "wide",
+     "who": [
+      "bro"
+     ],
+     "has": [
+      {
+       "thing": "monster",
+       "scale": 3.2,
+       "at": [
+        0,
+        -11
+       ]
+      }
+     ],
+     "frame": 1.7,
+     "extras": false,
+     "on": "now",
+     "face": "shock",
+     "do": "fall",
+     "label": "+FLY",
+     "labelColor": "#ff4040",
+     "set": {
+      "bro": {
+       "float": 0
+      }
+     },
+     "instant": true
+    }
+   ]
+  },
+  {
+   "say": "Everyone ran. Except me.",
+   "shots": [
+    {
+     "cam": "wide",
+     "who": [
+      "me"
+     ],
+     "face": "worried",
+     "extrasDo": "run",
+     "extrasFace": "scared",
+     "set": {
+      "bro": {
+       "float": 0
+      }
+     },
+     "instant": true
+    },
+    {
+     "on": "except",
+     "cam": "close",
+     "who": [
+      "me"
+     ],
+     "face": "determined"
+    }
+   ]
+  },
+  {
+   "say": "My power was so tiny, it couldn't even see me.",
+   "shots": [
+    {
+     "cam": "medium",
+     "who": [
+      "me"
+     ],
+     "face": "nervous",
+     "label": "E",
+     "labelColor": "#ff4040"
+    },
+    {
+     "on": "see",
+     "cam": "face",
+     "who": [
+      "me"
+     ],
+     "face": "smirk"
+    }
+   ]
+  },
+  {
+   "say": "So I walked right up to it, and grew one flower. Inside its nose.",
+   "shots": [
+    {
+     "cam": "wide",
+     "who": [
+      "me"
+     ],
+     "has": [
+      {
+       "thing": "monster",
+       "scale": 3.2,
+       "at": [
+        0,
+        -11
+       ]
+      }
+     ],
+     "frame": 1.7,
+     "extras": false,
+     "face": "determined",
+     "do": "walk"
+    },
+    {
+     "on": "flower",
+     "cam": "insert",
+     "thing": {
+      "thing": "flower",
+      "scale": 0.8
+     }
+    },
+    {
+     "on": "nose",
+     "cam": "close",
+     "who": [
+      "me"
+     ],
+     "face": "evil"
+    }
+   ]
+  },
+  {
+   "say": "It sneezed so hard, it flew all the way to the moon.",
+   "shots": [
+    {
+     "cam": "wide",
+     "who": [
+      "me"
+     ],
+     "has": [
+      {
+       "thing": "monster",
+       "scale": 3.2,
+       "at": [
+        0,
+        -11
+       ]
+      }
+     ],
+     "frame": 1.7,
+     "extras": false,
+     "face": "shock",
+     "fx": [
+      "shake",
+      "flash"
+     ],
+     "label": "ACHOO!",
+     "labelColor": "#ffd21f"
+    },
+    {
+     "on": "moon",
+     "place": "moon",
+     "cam": "insert",
+     "thing": {
+      "thing": "monster",
+      "scale": 1.2,
+      "spin": true
+     }
+    }
+   ]
+  },
+  {
+   "say": "The next morning, the board was upside down.",
+   "shots": [
+    {
+     "place": "school",
+     "cam": "medium",
+     "who": [
+      "me"
+     ],
+     "face": "shock",
+     "extrasDo": "cheer",
+     "extrasFace": "happy"
+    },
+    {
+     "on": "upside",
+     "cam": "sign",
+     "sign": "RANK SSS:\nME",
+     "signStyle": {
+      "bg": "#ffd21f",
+      "ink": "#1b1b1b"
+     }
+    }
+   ]
+  },
+  {
+   "say": "E is the new SSS.",
+   "pause": 0.6,
+   "shots": [
+    {
+     "place": "square",
+     "cam": "face",
+     "who": [
+      "me"
+     ],
+     "face": "cool",
+     "label": "E = SSS",
+     "labelColor": "#ffd21f",
+     "fx": [
+      "confetti"
+     ],
+     "extrasDo": "cheer"
+    }
+   ]
+  }
+ ]
+}
