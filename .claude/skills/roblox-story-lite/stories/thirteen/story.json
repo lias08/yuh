@@ -1006,6 +1006,7 @@
  ],
  "voice": {
   "provider": "elevenlabs",
-  "shift": 7
+  "shift": 5.5,
+  "speed": 1.15
  }
 }

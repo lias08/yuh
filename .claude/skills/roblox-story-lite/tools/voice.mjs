@@ -27,7 +27,8 @@ const voiceId = opt.voice || (provider === 'free' ? (V.free || FREE_DEFAULT) : p
 const rate = opt.rate || V.rate || (provider === 'free' || provider === 'tiktok' ? '+12%' : null);
 const pitch = opt.pitch || V.pitch || '+0Hz';
 const pause = +(opt.pause || V.pause || 0.12);
-const shift = +(opt.shift || V.shift || 0); // semitones: pitch the finished voice up/down, timing unchanged (ffmpeg rubberband)
+const shift = +(opt.shift || V.shift || 0); // semitones: pitch the finished voice up/down (ffmpeg rubberband)
+const speed = +(opt.speed || V.speed || 1); // talk faster/slower after voicing (1.15 = 15% faster); word times are scaled to match
 const ff = (args) => { const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...args]); if (r.status) throw new Error('ffmpeg: ' + r.stderr); };
 const probeDur = (f) => +spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).stdout.toString().trim();
 
@@ -107,10 +108,10 @@ for (let li = 0; li < lines.length; li++) {
     }
     lineWav = cw;
   }
-  if (shift) { const sw = join(CACHE, createHash('sha1').update(lineWav + '|shift' + shift).digest('hex').slice(0, 16) + '.shift.wav');
-    if (!existsSync(sw)) ff(['-i', lineWav, '-af', `rubberband=pitch=${Math.pow(2, shift / 12).toFixed(4)}:pitchq=quality`, '-ar', '44100', '-ac', '1', sw]); lineWav = sw; }
+  if (shift || speed !== 1) { const sw = join(CACHE, createHash('sha1').update(lineWav + '|shift' + shift + '|speed' + speed).digest('hex').slice(0, 16) + '.shift.wav');
+    if (!existsSync(sw)) ff(['-i', lineWav, '-af', `rubberband=pitch=${Math.pow(2, shift / 12).toFixed(4)}:tempo=${speed}:pitchq=quality`, '-ar', '44100', '-ac', '1', sw]); lineWav = sw; }
   const pcm = spawnSync('ffmpeg', ['-loglevel', 'error', '-i', lineWav, '-f', 's16le', '-ac', '1', '-ar', '44100', '-'], { maxBuffer: 1 << 28 }).stdout;
-  const dur = pcm.length / 2 / 44100; let said = JSON.parse(readFileSync(meta, 'utf8'));
+  const dur = pcm.length / 2 / 44100; let said = JSON.parse(readFileSync(meta, 'utf8')).map((w) => ({ ...w, t: w.t / speed, e: w.e / speed }));
   if (!said.length) said = estimate(text, wav, dur);
   const written = text.split(/\s+/).filter(Boolean), al = align(written, said, dur);
   for (const w of al) WORDS.push({ w: w.w, t: +(T + w.t).toFixed(3), e: +(T + Math.min(w.e, dur)).toFixed(3), line: li });
