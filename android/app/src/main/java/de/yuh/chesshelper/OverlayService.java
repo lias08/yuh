@@ -2,7 +2,6 @@ package de.yuh.chesshelper;
 
 import android.app.*;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.ServiceInfo;
 import android.graphics.*;
 import android.hardware.display.DisplayManager;
@@ -21,7 +20,8 @@ public class OverlayService extends Service {
     MediaProjection mp; ImageReader ir; VirtualDisplay vd; WindowManager wm; HandlerThread ht;
     Image last; final Object lock = new Object();
     ArrowView arrow; LinearLayout panel; TextView out;
-    volatile boolean alive = true; volatile String prev, shown; Engine engine; BoardReader reader; int W, H;
+    volatile boolean alive = true; volatile String prev, shown; Engine ew, eb; BoardReader reader; int W, H;
+    int[] board; boolean wb = true, startSeen; long lastFind; ByteBuffer full;
     final Handler h = new Handler(Looper.getMainLooper());
 
     @Override public IBinder onBind(Intent i) { return null; }
