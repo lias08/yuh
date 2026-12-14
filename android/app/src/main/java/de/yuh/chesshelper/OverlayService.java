@@ -53,7 +53,7 @@ public class OverlayService extends Service {
         }, new Handler(ht.getLooper()));
         vd = mp.createVirtualDisplay("cap", W, H, dm.densityDpi, DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, ir.getSurface(), null, null);
 
-        engine = new Engine(getApplicationInfo().nativeLibraryDir + "/libstockfish.so");
+        String sf = getApplicationInfo().nativeLibraryDir + "/libstockfish.so"; ew = new Engine(sf); eb = new Engine(sf);
         reader = new BoardReader(this);
         buildUi();
         new Thread(this::loop).start();
@@ -73,8 +73,7 @@ public class OverlayService extends Service {
 
         panel = new LinearLayout(this); panel.setBackgroundColor(0xDD222222); panel.setPadding(8, 8, 8, 8);
         out = new TextView(this); out.setTextColor(Color.WHITE); out.setTextSize(16); out.setPadding(16, 0, 16, 0);
-        out.setText("⇕ ziehen | Grundstellung → Kalib"); panel.addView(out);
-        btn("Kalib").setOnClickListener(v -> run(true));
+        out.setText("⇕"); panel.addView(out);
         btn("X").setOnClickListener(v -> stopSelf());
 
         final WindowManager.LayoutParams pp = new WindowManager.LayoutParams(-2, -2, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
@@ -98,59 +97,60 @@ public class OverlayService extends Service {
             if (last == null) return null;
             Image.Plane p = last.getPlanes()[0]; ByteBuffer b = p.getBuffer();
             int w = last.getWidth(), hh = last.getHeight(), ps = p.getPixelStride(), rs = p.getRowStride();
-            int[] px = new int[w * hh];
-            for (int y = 0; y < hh; y++) for (int x = 0; x < w; x++) {
-                int o = y * rs + x * ps;
-                px[y * w + x] = 0xFF000000 | (b.get(o) & 255) << 16 | (b.get(o + 1) & 255) << 8 | (b.get(o + 2) & 255);
-            }
-            return Bitmap.createBitmap(px, w, hh, Bitmap.Config.ARGB_8888);
+            if (full == null || full.capacity() < rs * hh) full = ByteBuffer.allocateDirect(rs * hh);
+            full.clear(); b.rewind(); full.put(b); full.rewind();
+            Bitmap bm = Bitmap.createBitmap(rs / ps, hh, Bitmap.Config.ARGB_8888); bm.copyPixelsFromBuffer(full);
+            return w == rs / ps ? bm : Bitmap.createBitmap(bm, 0, 0, w, hh);
         }
     }
 
-    void run(boolean calib) {
-        arrow.set(null, null, 0, 0, 0, true, false); out.setText("…");
-        h.postDelayed(() -> {
-            Bitmap bm = grab();
-            if (bm == null) { out.setText("Kein Bild"); return; }
-            int[] c = cfg();
-            if (!fits(bm, c)) { out.setText("Brett außerhalb Bild"); return; }
-            reader.calibrate(bm, c[0], c[1], c[2], c[3] == 1);
-            prev = null; shown = null;
-            arrow.set(null, null, c[0], c[1], c[2], c[3] == 1, true); out.setText("✓");
-        }, 400);
-    }
+    void status(String t) { h.post(() -> out.setText(t)); }
 
-    int[] cfg() {
-        SharedPreferences sp = getSharedPreferences("cfg", 0);
-        return new int[]{sp.getInt("left", 0), sp.getInt("top", 0), sp.getInt("size", W), sp.getBoolean("whiteBottom", true) ? 1 : 0};
-    }
-
-    static boolean fits(Bitmap bm, int[] c) {
-        return c[2] >= 64 && c[0] >= 0 && c[1] >= 0 && c[0] + c[2] <= bm.getWidth() && c[1] + c[2] <= bm.getHeight();
-    }
-
-    /** Dauerschleife: bei jeder neuen (stabilen) Stellung besten Zug für Weiß UND Schwarz berechnen. */
     void loop() {
         while (alive) {
-            try { Thread.sleep(600); } catch (InterruptedException e) { return; }
-            try {
-                if (!reader.ready()) continue;
-                Bitmap bm = grab(); int[] c = cfg();
-                if (bm == null || !fits(bm, c)) continue;
-                boolean wb = c[3] == 1;
-                String fen = reader.fen(bm, c[0], c[1], c[2], wb, true, arrow.mask(c[0], c[1], c[2]));
-                if (!fen.equals(prev)) { prev = fen; continue; } // warten bis Stellung stabil
-                if (fen.equals(shown)) continue;
-                shown = fen;
-                if (!BoardReader.valid(fen)) { h.post(() -> out.setText("?")); continue; }
-                String[] w = engine.best(fen, 900), b = engine.best(fen.replace(" w ", " b "), 900);
-                if (!fen.equals(shown)) continue;
-                h.post(() -> {
-                    out.setText("⇕");
-                    arrow.set(w[0], b[0], c[0], c[1], c[2], wb, false);
-                });
-            } catch (Exception ignored) { }
+            try { Thread.sleep(120); } catch (InterruptedException e) { return; }
+            try { step(); } catch (Exception ignored) { }
         }
+    }
+
+    /** Ein Durchlauf: Brett finden, ggf. automatisch kalibrieren, Stellung lesen, bei Änderung neu rechnen. */
+    void step() throws Exception {
+        Bitmap bm = grab(); if (bm == null) return;
+        long now = SystemClock.uptimeMillis();
+        if (board == null || now - lastFind > 3000) {
+            lastFind = now;
+            int[] b = BoardFinder.find(bm);
+            if (b == null) { if (board != null) { board = null; arrow.clearAll(); } status("Kein Brett"); return; }
+            if (board == null || Math.abs(b[0] - board[0]) + Math.abs(b[1] - board[1]) + Math.abs(b[2] - board[2]) > 8) {
+                board = b; prev = shown = null; arrow.clearAll(); return;
+            }
+        }
+        int L = board[0], T = board[1], S = board[2];
+        if (L + S > bm.getWidth() || T + S > bm.getHeight()) { board = null; return; }
+        Bitmap mask = arrow.mask(L, T, S);
+        float[][] f = BoardReader.all(bm, L, T, S, mask);
+        if (BoardReader.isStart(f)) {
+            if (!startSeen) {
+                if (mask != null) { arrow.clearAll(); return; } // ohne Pfeile neu aufnehmen
+                wb = BoardReader.whiteBottomAtStart(f); reader.learn(f, wb); startSeen = true; prev = shown = null;
+            }
+        } else startSeen = false;
+        if (!reader.ready()) { status("Grundstellung zeigen"); return; }
+        char[] sc = reader.classifyAll(f);
+        wb = BoardReader.whiteBottom(sc, wb);
+        String key = new String(sc) + wb;
+        if (!key.equals(prev)) { prev = key; return; } // erst rechnen, wenn Bild stabil
+        if (key.equals(shown)) return;
+        shown = key;
+        String fen = BoardReader.fen(sc, wb, true);
+        if (!BoardReader.valid(fen)) { status("?"); arrow.clearAll(); return; }
+        String fenB = fen.replace(" w ", " b ");
+        String[][] r = new String[2][];
+        Thread t = new Thread(() -> r[1] = eb.best(fenB, 600)); t.start();
+        r[0] = ew.best(fen, 600); t.join();
+        if (!key.equals(shown)) return;
+        arrow.set(r[0][0], r[1][0], L, T, S, wb, false);
+        status("⇕");
     }
 
     @Override public void onDestroy() {
@@ -158,7 +158,7 @@ public class OverlayService extends Service {
         try { if (panel != null) wm.removeView(panel); if (arrow != null) wm.removeView(arrow); } catch (Exception ignored) { }
         if (vd != null) vd.release();
         MediaProjection m = mp; mp = null; if (m != null) m.stop();
-        if (engine != null) engine.close();
+        if (ew != null) ew.close(); if (eb != null) eb.close();
         if (ht != null) ht.quitSafely();
         super.onDestroy();
     }

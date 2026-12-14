@@ -6,12 +6,14 @@ import android.view.View;
 
 /** Zeichnet Pfeile für den besten Zug (grün = Weiß, blau = Schwarz) direkt aufs Brett. */
 class ArrowView extends View {
-    String wm, bm, pw, pb; int L, T, S; boolean wb = true, grid; final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+    String wm, bm, pw, pb; int ver; Bitmap cache; int cver = -1, cl, ct, cs; int L, T, S; boolean wb = true, grid; final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     ArrowView(Context c) { super(c); }
 
     synchronized void set(String w, String b, int l, int t, int s, boolean whiteBottom, boolean g) {
-        pw = wm; pb = bm; wm = w; bm = b; L = l; T = t; S = s; wb = whiteBottom; grid = g; postInvalidate();
+        pw = wm; pb = bm; wm = w; bm = b; L = l; T = t; S = s; wb = whiteBottom; grid = g; ver++; postInvalidate();
     }
+
+    synchronized void clearAll() { wm = bm = pw = pb = null; grid = false; ver++; postInvalidate(); }
 
     float[] center(int f, int r) {
         float sq = S / 8f; int col = wb ? f : 7 - f, row = wb ? 7 - r : r;
@@ -37,9 +39,11 @@ class ArrowView extends View {
     /** Maske (brett-lokal, SxS) aller Pixel, die von aktuellen/vorherigen Pfeilen verdeckt sein können. */
     synchronized Bitmap mask(int l, int t, int s) {
         if (wm == null && bm == null && pw == null && pb == null) return null;
+        if (cver == ver && cl == l && ct == t && cs == s) return cache;
         Bitmap mk = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888); Canvas c = new Canvas(mk); c.translate(-l, -t);
         float ex = S / 8f * 0.08f;
         for (String m : new String[]{wm, bm, pw, pb}) arrow(c, m, Color.WHITE, ex);
+        cache = mk; cver = ver; cl = l; ct = t; cs = s;
         return mk;
     }
 

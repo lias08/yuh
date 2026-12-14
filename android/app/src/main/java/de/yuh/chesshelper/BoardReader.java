@@ -5,7 +5,7 @@ import android.graphics.Bitmap;
 import java.io.*;
 import java.util.*;
 
-/** Erkennt Figuren per Template-Matching; Templates werden aus der Grundstellung gelernt. */
+/** Figurenerkennung per Template-Matching. Templates werden automatisch gelernt, sobald eine Grundstellung sichtbar ist. */
 class BoardReader {
     static final int N = 32; static final float TH = 30;
     ArrayList<float[]> feats = new ArrayList<>(); StringBuilder labels = new StringBuilder();
@@ -19,14 +19,11 @@ class BoardReader {
         } catch (Exception e) { feats = new ArrayList<>(); labels = new StringBuilder(); }
     }
 
-    boolean ready() { return !feats.isEmpty(); }
+    synchronized boolean ready() { return !feats.isEmpty(); }
 
     static boolean border(int i) { int x = i % N, y = i / N; return x == 0 || y == 0 || x == N - 1 || y == N - 1; }
 
-    /** Feature: Graustufen der Figurpixel, Hintergrund (vom Rand aus erreichbar) = -1. */
-    static float[] feat(Bitmap bm, int x, int y, int s) { return feat(bm, x, y, s, null, 0, 0); }
-
-    /** mask: brett-lokale Pfeilmaske (oder null); verdeckte Pixel werden ignoriert (NaN). */
+    /** Feature: Graustufen der Figurpixel, Hintergrund = -1, von Pfeilen verdeckt = NaN. */
     static float[] feat(Bitmap bm, int x, int y, int s, Bitmap mask, int L, int T) {
         int in = Math.round(s * 0.06f);
         Bitmap sq = Bitmap.createScaledBitmap(Bitmap.createBitmap(bm, x + in, y + in, s - 2 * in, s - 2 * in), N, N, true);
@@ -39,11 +36,11 @@ class BoardReader {
         }
         float[] g = new float[N * N]; float[] ring = new float[4 * N - 4]; int k = 0;
         for (int i = 0; i < N * N; i++) {
-            int c = px[i];
-            g[i] = 0.299f * ((c >> 16) & 255) + 0.587f * ((c >> 8) & 255) + 0.114f * (c & 255);
+            g[i] = BoardFinder.gray(px[i]);
             if (border(i) && !ign[i]) ring[k++] = g[i];
         }
-        if (k == 0) { float[] f = new float[N * N]; Arrays.fill(f, Float.NaN); return f; }
+        float[] f = new float[N * N];
+        if (k == 0) { Arrays.fill(f, Float.NaN); return f; }
         Arrays.sort(ring, 0, k); float bg = ring[k / 2];
         boolean[] seen = new boolean[N * N]; ArrayDeque<Integer> q = new ArrayDeque<>();
         for (int i = 0; i < N * N; i++) if (border(i) && !ign[i] && Math.abs(g[i] - bg) <= TH) { seen[i] = true; q.add(i); }
@@ -52,9 +49,54 @@ class BoardReader {
             int[] nb = {xx > 0 ? i - 1 : -1, xx < N - 1 ? i + 1 : -1, yy > 0 ? i - N : -1, yy < N - 1 ? i + N : -1};
             for (int j : nb) if (j >= 0 && !seen[j] && !ign[j] && Math.abs(g[j] - bg) <= TH) { seen[j] = true; q.add(j); }
         }
-        float[] f = new float[N * N];
         for (int i = 0; i < N * N; i++) f[i] = ign[i] ? Float.NaN : seen[i] ? -1 : g[i];
         return f;
+    }
+
+    /** Features aller 64 Felder in Bildschirm-Reihenfolge (Zeile*8+Spalte, oben links = 0). */
+    static float[][] all(Bitmap bm, int L, int T, int S, Bitmap mask) {
+        float[][] f = new float[64][];
+        for (int r = 0; r < 8; r++) for (int c = 0; c < 8; c++) f[r * 8 + c] = feat(bm, L + c * S / 8, T + r * S / 8, S / 8, mask, L, T);
+        return f;
+    }
+
+    static boolean occ(float[] f) {
+        int cnt = 0, vis = 0; for (float v : f) { if (v >= 0) cnt++; if (!Float.isNaN(v)) vis++; }
+        return vis > 0 && cnt >= vis * 0.03f;
+    }
+
+    static boolean isStart(float[][] f) {
+        for (int r = 0; r < 8; r++) for (int c = 0; c < 8; c++) if (occ(f[r * 8 + c]) != (r < 2 || r > 5)) return false;
+        return true;
+    }
+
+    static float pieceMean(float[][] f, int r0, int r1) {
+        float s = 0; int n = 0;
+        for (int r = r0; r <= r1; r++) for (int c = 0; c < 8; c++) for (float v : f[r * 8 + c]) if (v >= 0) { s += v; n++; }
+        return n == 0 ? 0 : s / n;
+    }
+
+    static boolean whiteBottomAtStart(float[][] f) { return pieceMean(f, 6, 7) > pieceMean(f, 0, 1); }
+
+    static char startPiece(int fi, int ri) {
+        String back = "RNBQKBNR";
+        if (ri == 0) return back.charAt(fi);
+        if (ri == 1) return 'P';
+        if (ri == 6) return 'p';
+        if (ri == 7) return Character.toLowerCase(back.charAt(fi));
+        return '.';
+    }
+
+    void learn(float[][] f, boolean wb) {
+        ArrayList<float[]> nf = new ArrayList<>(); StringBuilder nl = new StringBuilder();
+        for (int r = 0; r < 8; r++) for (int c = 0; c < 8; c++) {
+            int ri = wb ? 7 - r : r, fi = wb ? c : 7 - c;
+            nf.add(f[r * 8 + c]); nl.append(startPiece(fi, ri));
+        }
+        synchronized (this) { feats = nf; labels = nl; }
+        try (ObjectOutputStream o = new ObjectOutputStream(new FileOutputStream(file))) {
+            o.writeObject(nf); o.writeObject(nl.toString());
+        } catch (Exception ignored) { }
     }
 
     static float dist(float[] a, float[] b) {
@@ -68,45 +110,29 @@ class BoardReader {
     }
 
     synchronized char classify(float[] f) {
-        int cnt = 0, vis = 0; for (float v : f) { if (v >= 0) cnt++; if (!Float.isNaN(v)) vis++; }
-        if (cnt < vis * 0.03f) return '.';
+        if (!occ(f)) return '.';
         float best = Float.MAX_VALUE; char lb = '.';
         for (int i = 0; i < feats.size(); i++) { float d = dist(f, feats.get(i)); if (d < best) { best = d; lb = labels.charAt(i); } }
         return lb;
     }
 
-    static int[] screenSq(int fi, int ri, int L, int T, int S, boolean wb) {
-        int col = wb ? fi : 7 - fi, row = wb ? 7 - ri : ri;
-        return new int[]{L + col * S / 8, T + row * S / 8};
-    }
+    char[] classifyAll(float[][] f) { char[] s = new char[64]; for (int i = 0; i < 64; i++) s[i] = classify(f[i]); return s; }
 
-    static char startPiece(int fi, int ri) {
-        String back = "RNBQKBNR";
-        if (ri == 0) return back.charAt(fi);
-        if (ri == 1) return 'P';
-        if (ri == 6) return 'p';
-        if (ri == 7) return Character.toLowerCase(back.charAt(fi));
-        return '.';
-    }
-
-    void calibrate(Bitmap bm, int L, int T, int S, boolean wb) {
-        ArrayList<float[]> nf = new ArrayList<>(); StringBuilder nl = new StringBuilder();
-        for (int ri = 0; ri < 8; ri++) for (int fi = 0; fi < 8; fi++) {
-            int[] p = screenSq(fi, ri, L, T, S, wb);
-            nf.add(feat(bm, p[0], p[1], S / 8)); nl.append(startPiece(fi, ri));
+    /** Orientierung aus der Stellung: weiße Figuren stehen im Schnitt weiter unten, wenn Weiß unten spielt. */
+    static boolean whiteBottom(char[] sc, boolean fallback) {
+        float wr = 0, br = 0; int wn = 0, bn = 0;
+        for (int i = 0; i < 64; i++) {
+            char ch = sc[i]; if (ch == '.') continue;
+            if (Character.isUpperCase(ch)) { wr += i / 8; wn++; } else { br += i / 8; bn++; }
         }
-        synchronized (this) { feats = nf; labels = nl; }
-        try (ObjectOutputStream o = new ObjectOutputStream(new FileOutputStream(file))) {
-            o.writeObject(feats); o.writeObject(labels.toString());
-        } catch (Exception ignored) { }
+        if (wn == 0 || bn == 0) return fallback;
+        float d = wr / wn - br / bn;
+        return d > 1 || (d >= -1 && fallback);
     }
 
-    String fen(Bitmap bm, int L, int T, int S, boolean wb, boolean whiteToMove, Bitmap mask) {
+    static String fen(char[] sc, boolean wb, boolean whiteToMove) {
         char[][] b = new char[8][8];
-        for (int ri = 0; ri < 8; ri++) for (int fi = 0; fi < 8; fi++) {
-            int[] p = screenSq(fi, ri, L, T, S, wb);
-            b[ri][fi] = classify(feat(bm, p[0], p[1], S / 8, mask, L, T));
-        }
+        for (int r = 0; r < 8; r++) for (int c = 0; c < 8; c++) b[wb ? 7 - r : r][wb ? c : 7 - c] = sc[r * 8 + c];
         StringBuilder sb = new StringBuilder();
         for (int ri = 7; ri >= 0; ri--) {
             int e = 0;
