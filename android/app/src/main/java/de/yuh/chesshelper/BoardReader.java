@@ -24,32 +24,43 @@ class BoardReader {
     static boolean border(int i) { int x = i % N, y = i / N; return x == 0 || y == 0 || x == N - 1 || y == N - 1; }
 
     /** Feature: Graustufen der Figurpixel, Hintergrund (vom Rand aus erreichbar) = -1. */
-    static float[] feat(Bitmap bm, int x, int y, int s) {
+    static float[] feat(Bitmap bm, int x, int y, int s) { return feat(bm, x, y, s, null, 0, 0); }
+
+    /** mask: brett-lokale Pfeilmaske (oder null); verdeckte Pixel werden ignoriert (NaN). */
+    static float[] feat(Bitmap bm, int x, int y, int s, Bitmap mask, int L, int T) {
         int in = Math.round(s * 0.06f);
         Bitmap sq = Bitmap.createScaledBitmap(Bitmap.createBitmap(bm, x + in, y + in, s - 2 * in, s - 2 * in), N, N, true);
         int[] px = new int[N * N]; sq.getPixels(px, 0, N, 0, 0, N, N);
+        boolean[] ign = new boolean[N * N];
+        if (mask != null) {
+            int[] mp = new int[N * N];
+            Bitmap.createScaledBitmap(Bitmap.createBitmap(mask, x - L + in, y - T + in, s - 2 * in, s - 2 * in), N, N, true).getPixels(mp, 0, N, 0, 0, N, N);
+            for (int i = 0; i < N * N; i++) ign[i] = (mp[i] >>> 24) > 0;
+        }
         float[] g = new float[N * N]; float[] ring = new float[4 * N - 4]; int k = 0;
         for (int i = 0; i < N * N; i++) {
             int c = px[i];
             g[i] = 0.299f * ((c >> 16) & 255) + 0.587f * ((c >> 8) & 255) + 0.114f * (c & 255);
-            if (border(i)) ring[k++] = g[i];
+            if (border(i) && !ign[i]) ring[k++] = g[i];
         }
-        Arrays.sort(ring); float bg = ring[ring.length / 2];
+        if (k == 0) { float[] f = new float[N * N]; Arrays.fill(f, Float.NaN); return f; }
+        Arrays.sort(ring, 0, k); float bg = ring[k / 2];
         boolean[] seen = new boolean[N * N]; ArrayDeque<Integer> q = new ArrayDeque<>();
-        for (int i = 0; i < N * N; i++) if (border(i) && Math.abs(g[i] - bg) <= TH) { seen[i] = true; q.add(i); }
+        for (int i = 0; i < N * N; i++) if (border(i) && !ign[i] && Math.abs(g[i] - bg) <= TH) { seen[i] = true; q.add(i); }
         while (!q.isEmpty()) {
             int i = q.poll(), xx = i % N, yy = i / N;
             int[] nb = {xx > 0 ? i - 1 : -1, xx < N - 1 ? i + 1 : -1, yy > 0 ? i - N : -1, yy < N - 1 ? i + N : -1};
-            for (int j : nb) if (j >= 0 && !seen[j] && Math.abs(g[j] - bg) <= TH) { seen[j] = true; q.add(j); }
+            for (int j : nb) if (j >= 0 && !seen[j] && !ign[j] && Math.abs(g[j] - bg) <= TH) { seen[j] = true; q.add(j); }
         }
         float[] f = new float[N * N];
-        for (int i = 0; i < N * N; i++) f[i] = seen[i] ? -1 : g[i];
+        for (int i = 0; i < N * N; i++) f[i] = ign[i] ? Float.NaN : seen[i] ? -1 : g[i];
         return f;
     }
 
     static float dist(float[] a, float[] b) {
         float d = 0;
         for (int i = 0; i < a.length; i++) {
+            if (Float.isNaN(a[i]) || Float.isNaN(b[i])) continue;
             boolean pa = a[i] >= 0, pb = b[i] >= 0;
             if (pa != pb) d += 120; else if (pa) d += Math.abs(a[i] - b[i]);
         }
@@ -57,8 +68,8 @@ class BoardReader {
     }
 
     synchronized char classify(float[] f) {
-        int cnt = 0; for (float v : f) if (v >= 0) cnt++;
-        if (cnt < N * N * 0.03f) return '.';
+        int cnt = 0, vis = 0; for (float v : f) { if (v >= 0) cnt++; if (!Float.isNaN(v)) vis++; }
+        if (cnt < vis * 0.03f) return '.';
         float best = Float.MAX_VALUE; char lb = '.';
         for (int i = 0; i < feats.size(); i++) { float d = dist(f, feats.get(i)); if (d < best) { best = d; lb = labels.charAt(i); } }
         return lb;
@@ -90,11 +101,11 @@ class BoardReader {
         } catch (Exception ignored) { }
     }
 
-    String fen(Bitmap bm, int L, int T, int S, boolean wb, boolean whiteToMove) {
+    String fen(Bitmap bm, int L, int T, int S, boolean wb, boolean whiteToMove, Bitmap mask) {
         char[][] b = new char[8][8];
         for (int ri = 0; ri < 8; ri++) for (int fi = 0; fi < 8; fi++) {
             int[] p = screenSq(fi, ri, L, T, S, wb);
-            b[ri][fi] = classify(feat(bm, p[0], p[1], S / 8));
+            b[ri][fi] = classify(feat(bm, p[0], p[1], S / 8, mask, L, T));
         }
         StringBuilder sb = new StringBuilder();
         for (int ri = 7; ri >= 0; ri--) {

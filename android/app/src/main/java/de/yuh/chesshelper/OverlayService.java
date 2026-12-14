@@ -116,7 +116,7 @@ public class OverlayService extends Service {
             if (!fits(bm, c)) { out.setText("Brett außerhalb Bild"); return; }
             reader.calibrate(bm, c[0], c[1], c[2], c[3] == 1);
             prev = null; shown = null;
-            arrow.set(null, null, c[0], c[1], c[2], c[3] == 1, true); out.setText("Kalibriert ✓ – läuft automatisch");
+            arrow.set(null, null, c[0], c[1], c[2], c[3] == 1, true); out.setText("✓");
         }, 400);
     }
 
@@ -138,15 +138,15 @@ public class OverlayService extends Service {
                 Bitmap bm = grab(); int[] c = cfg();
                 if (bm == null || !fits(bm, c)) continue;
                 boolean wb = c[3] == 1;
-                String fen = reader.fen(bm, c[0], c[1], c[2], wb, true);
+                String fen = reader.fen(bm, c[0], c[1], c[2], wb, true, arrow.mask(c[0], c[1], c[2]));
                 if (!fen.equals(prev)) { prev = fen; continue; } // warten bis Stellung stabil
                 if (fen.equals(shown)) continue;
                 shown = fen;
-                if (!BoardReader.valid(fen)) { h.post(() -> out.setText("Erkennung? " + fen.split(" ")[0])); continue; }
+                if (!BoardReader.valid(fen)) { h.post(() -> out.setText("?")); continue; }
                 String[] w = engine.best(fen, 900), b = engine.best(fen.replace(" w ", " b "), 900);
                 if (!fen.equals(shown)) continue;
                 h.post(() -> {
-                    out.setText("Weiß: " + w[0] + " " + w[1] + "\nSchwarz: " + b[0] + " " + b[1]);
+                    out.setText("⇕");
                     arrow.set(w[0], b[0], c[0], c[1], c[2], wb, false);
                 });
             } catch (Exception ignored) { }
