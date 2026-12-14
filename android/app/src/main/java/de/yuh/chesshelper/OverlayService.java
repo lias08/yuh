@@ -20,8 +20,8 @@ import java.nio.ByteBuffer;
 public class OverlayService extends Service {
     MediaProjection mp; ImageReader ir; VirtualDisplay vd; WindowManager wm; HandlerThread ht;
     Image last; final Object lock = new Object();
-    ArrowView arrow; LinearLayout panel; TextView out; Button side;
-    boolean whiteToMove = true; Engine engine; BoardReader reader; int W, H;
+    ArrowView arrow; LinearLayout panel; TextView out;
+    volatile boolean alive = true; volatile String prev, shown; Engine engine; BoardReader reader; int W, H;
     final Handler h = new Handler(Looper.getMainLooper());
 
     @Override public IBinder onBind(Intent i) { return null; }
@@ -56,6 +56,7 @@ public class OverlayService extends Service {
         engine = new Engine(getApplicationInfo().nativeLibraryDir + "/libstockfish.so");
         reader = new BoardReader(this);
         buildUi();
+        new Thread(this::loop).start();
         return START_NOT_STICKY;
     }
 
@@ -72,11 +73,8 @@ public class OverlayService extends Service {
 
         panel = new LinearLayout(this); panel.setBackgroundColor(0xDD222222); panel.setPadding(8, 8, 8, 8);
         out = new TextView(this); out.setTextColor(Color.WHITE); out.setTextSize(16); out.setPadding(16, 0, 16, 0);
-        out.setText("⇕ ziehen"); panel.addView(out);
+        out.setText("⇕ ziehen | Grundstellung → Kalib"); panel.addView(out);
         btn("Kalib").setOnClickListener(v -> run(true));
-        side = btn("Weiß");
-        side.setOnClickListener(v -> { whiteToMove = !whiteToMove; side.setText(whiteToMove ? "Weiß" : "Schwarz"); });
-        btn("Zug").setOnClickListener(v -> run(false));
         btn("X").setOnClickListener(v -> stopSelf());
 
         final WindowManager.LayoutParams pp = new WindowManager.LayoutParams(-2, -2, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
@@ -110,37 +108,53 @@ public class OverlayService extends Service {
     }
 
     void run(boolean calib) {
-        arrow.set(null, 0, 0, 0, false); out.setText("…");
+        arrow.set(null, null, 0, 0, 0, true, false); out.setText("…");
         h.postDelayed(() -> {
             Bitmap bm = grab();
             if (bm == null) { out.setText("Kein Bild"); return; }
-            SharedPreferences sp = getSharedPreferences("cfg", 0);
-            int L = sp.getInt("left", 0), T = sp.getInt("top", 0), S = sp.getInt("size", W);
-            boolean wb = sp.getBoolean("whiteBottom", true);
-            if (S < 64 || L < 0 || T < 0 || L + S > bm.getWidth() || T + S > bm.getHeight()) { out.setText("Brett außerhalb Bild"); return; }
-            if (calib) { reader.calibrate(bm, L, T, S, wb); arrow.set(null, L, T, S, true); out.setText("Kalibriert ✓"); return; }
-            if (!reader.ready()) { out.setText("Erst kalibrieren (Grundstellung)"); return; }
-            String fen = reader.fen(bm, L, T, S, wb, whiteToMove);
-            if (!BoardReader.valid(fen)) { out.setText("Erkennung? " + fen.split(" ")[0]); arrow.set(null, L, T, S, true); return; }
-            out.setText("rechnet…");
-            new Thread(() -> { String[] r = engine.best(fen, 1500); h.post(() -> show(r, L, T, S, wb)); }).start();
+            int[] c = cfg();
+            if (!fits(bm, c)) { out.setText("Brett außerhalb Bild"); return; }
+            reader.calibrate(bm, c[0], c[1], c[2], c[3] == 1);
+            prev = null; shown = null;
+            arrow.set(null, null, c[0], c[1], c[2], c[3] == 1, true); out.setText("Kalibriert ✓ – läuft automatisch");
         }, 400);
     }
 
-    float[] pt(int f, int rk, int L, int T, int S, boolean wb) {
-        int col = wb ? f : 7 - f, row = wb ? 7 - rk : rk;
-        return new float[]{L + (col + .5f) * S / 8f, T + (row + .5f) * S / 8f};
+    int[] cfg() {
+        SharedPreferences sp = getSharedPreferences("cfg", 0);
+        return new int[]{sp.getInt("left", 0), sp.getInt("top", 0), sp.getInt("size", W), sp.getBoolean("whiteBottom", true) ? 1 : 0};
     }
 
-    void show(String[] r, int L, int T, int S, boolean wb) {
-        String m = r[0];
-        if (m.length() < 4 || m.startsWith("ERR") || m.startsWith("(")) { out.setText(m + " " + r[1]); return; }
-        out.setText(m + "  " + r[1]);
-        float[] a = pt(m.charAt(0) - 'a', m.charAt(1) - '1', L, T, S, wb), b = pt(m.charAt(2) - 'a', m.charAt(3) - '1', L, T, S, wb);
-        arrow.set(new float[]{a[0], a[1], b[0], b[1]}, L, T, S, false);
+    static boolean fits(Bitmap bm, int[] c) {
+        return c[2] >= 64 && c[0] >= 0 && c[1] >= 0 && c[0] + c[2] <= bm.getWidth() && c[1] + c[2] <= bm.getHeight();
+    }
+
+    /** Dauerschleife: bei jeder neuen (stabilen) Stellung besten Zug für Weiß UND Schwarz berechnen. */
+    void loop() {
+        while (alive) {
+            try { Thread.sleep(600); } catch (InterruptedException e) { return; }
+            try {
+                if (!reader.ready()) continue;
+                Bitmap bm = grab(); int[] c = cfg();
+                if (bm == null || !fits(bm, c)) continue;
+                boolean wb = c[3] == 1;
+                String fen = reader.fen(bm, c[0], c[1], c[2], wb, true);
+                if (!fen.equals(prev)) { prev = fen; continue; } // warten bis Stellung stabil
+                if (fen.equals(shown)) continue;
+                shown = fen;
+                if (!BoardReader.valid(fen)) { h.post(() -> out.setText("Erkennung? " + fen.split(" ")[0])); continue; }
+                String[] w = engine.best(fen, 900), b = engine.best(fen.replace(" w ", " b "), 900);
+                if (!fen.equals(shown)) continue;
+                h.post(() -> {
+                    out.setText("Weiß: " + w[0] + " " + w[1] + "\nSchwarz: " + b[0] + " " + b[1]);
+                    arrow.set(w[0], b[0], c[0], c[1], c[2], wb, false);
+                });
+            } catch (Exception ignored) { }
+        }
     }
 
     @Override public void onDestroy() {
+        alive = false;
         try { if (panel != null) wm.removeView(panel); if (arrow != null) wm.removeView(arrow); } catch (Exception ignored) { }
         if (vd != null) vd.release();
         MediaProjection m = mp; mp = null; if (m != null) m.stop();

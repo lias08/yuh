@@ -56,7 +56,7 @@ class BoardReader {
         return d;
     }
 
-    char classify(float[] f) {
+    synchronized char classify(float[] f) {
         int cnt = 0; for (float v : f) if (v >= 0) cnt++;
         if (cnt < N * N * 0.03f) return '.';
         float best = Float.MAX_VALUE; char lb = '.';
@@ -79,11 +79,12 @@ class BoardReader {
     }
 
     void calibrate(Bitmap bm, int L, int T, int S, boolean wb) {
-        feats = new ArrayList<>(); labels = new StringBuilder();
+        ArrayList<float[]> nf = new ArrayList<>(); StringBuilder nl = new StringBuilder();
         for (int ri = 0; ri < 8; ri++) for (int fi = 0; fi < 8; fi++) {
             int[] p = screenSq(fi, ri, L, T, S, wb);
-            feats.add(feat(bm, p[0], p[1], S / 8)); labels.append(startPiece(fi, ri));
+            nf.add(feat(bm, p[0], p[1], S / 8)); nl.append(startPiece(fi, ri));
         }
+        synchronized (this) { feats = nf; labels = nl; }
         try (ObjectOutputStream o = new ObjectOutputStream(new FileOutputStream(file))) {
             o.writeObject(feats); o.writeObject(labels.toString());
         } catch (Exception ignored) { }

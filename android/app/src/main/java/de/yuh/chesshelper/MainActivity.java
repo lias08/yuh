@@ -24,7 +24,7 @@ public class MainActivity extends Activity {
         TextView info = new TextView(this);
         info.setText("1. Brett-Position in Pixeln eintragen (Bildschirm: " + dm.widthPixels + "x" + dm.heightPixels + ").\n"
             + "2. Overlay starten, Schach-App öffnen.\n3. Bei Grundstellung 'Kalib' drücken (Gitter zeigt Brett-Erkennung).\n"
-            + "4. Seite am Zug wählen, 'Zug' drücken → Pfeil zeigt Stockfish-Zug.\nNur zur Analyse / gegen Bots – nicht in gewerteten Online-Partien.");
+             + "4. Danach läuft es automatisch: grüne Rahmen = bester Zug Weiß, blaue = Schwarz (dicker Rahmen = Zielfeld).\nNur zur Analyse / gegen Bots – nicht in gewerteten Online-Partien.");
         l.addView(info);
         eL = field(l, "Brett links (px)", sp.getInt("left", 0));
         eT = field(l, "Brett oben (px)", sp.getInt("top", (dm.heightPixels - dm.widthPixels) / 2));
