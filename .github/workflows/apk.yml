@@ -14,10 +14,18 @@ jobs:
       - name: Stockfish holen
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          gh release download --repo official-stockfish/Stockfish -p 'stockfish-android-armv8.tar' -D /tmp/sf
-          tar -xf /tmp/sf/stockfish-android-armv8.tar -C /tmp/sf
-          mkdir -p android/app/src/main/jniLibs/arm64-v8a
-          cp "$(find /tmp/sf -type f -name 'stockfish-android-armv8' | head -1)" android/app/src/main/jniLibs/arm64-v8a/libstockfish.so
+          set -x
+          gh release view --repo official-stockfish/Stockfish --json tagName,assets --jq '.tagName, .assets[].name' || true
+          mkdir -p /tmp/sf
+          gh release download sf_17.1 --repo official-stockfish/Stockfish -p 'stockfish-android-armv8.tar' -D /tmp/sf \
+            || gh release download --repo official-stockfish/Stockfish -p '*android*armv8*' -D /tmp/sf
+          cd /tmp/sf
+          for f in *.tar; do [ -f "$f" ] && tar -xf "$f"; done
+          for f in *.zip; do [ -f "$f" ] && unzip -o "$f"; done
+          BIN=$(find /tmp/sf -type f -name 'stockfish-android-armv8*' ! -name '*.tar' ! -name '*.zip' ! -name '*dotprod*' | head -1)
+          [ -z "$BIN" ] && BIN=$(find /tmp/sf -type f -name 'stockfish-android-armv8*' ! -name '*.tar' ! -name '*.zip' | head -1)
+          mkdir -p $GITHUB_WORKSPACE/android/app/src/main/jniLibs/arm64-v8a
+          cp "$BIN" $GITHUB_WORKSPACE/android/app/src/main/jniLibs/arm64-v8a/libstockfish.so
       - run: gradle assembleDebug
         working-directory: android
       - uses: actions/upload-artifact@v4
